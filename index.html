@@ -560,6 +560,11 @@ function curLane(){
   return freeLanes(s.t).includes(state.sel)?state.sel:null; // null = lane otomatis
 }
 function autoLane(h,team){const free=freeLanes(team);return h.lanes.find(l=>free.includes(l))||free[0]}
+// lane yang dilihat di kotak rekomendasi: pilihan sekali klik (sel) atau lane yang dikunci (rl, tetap setelah pick)
+function recLane(){
+  if(done())return null;const s=SEQ[cur()];if(s.k!=='pick')return null;
+  const f=freeLanes(s.t);return f.includes(state.sel)?state.sel:(f.includes(state.rl)?state.rl:null);
+}
 const laneOfPick=(h,team)=>curLane()||autoLane(h,team);
 function countersOf(name){
   const out=[],seen=new Set([name]);
@@ -810,7 +815,7 @@ function renderTurn(){
     }else if(s.k==='ban')hint='Pakai kotak ✕ kalau tidak ada ban.';
     else{const pn=slotsFor(s.t,'pick').indexOf(c)+1;hint=`Pick ke-${pn}. Klik hero, lalu pilih lane-nya.${s.t!==state.me?' Masukkan hero yang dipilih lawan.':''}`}
     $('turnText').innerHTML=s.k==='ban'&&s.rev?`Ban lawan · <span class="who ${s.t}">${esc(state.names[s.t])}</span>`
-      :`Giliran <span class="who ${s.t}">${esc(state.names[s.t])}</span> · ${s.k==='ban'?'Ban':'Pick'+(curLane()?' '+LANES[curLane()]:'')}`;
+      :`Giliran <span class="who ${s.t}">${esc(state.names[s.t])}</span> · ${s.k==='ban'?'Ban':'Pick'+(recLane()?' '+LANES[recLane()]:'')}`;
     $('turnHint').textContent=hint;}
   $('strip').style.setProperty('--n',SEQ.length);
   $('strip').innerHTML=SEQ.map((s,i)=>{const n=state.steps[i],has=i<c;
@@ -827,7 +832,7 @@ function renderTeam(team){
   const ps=picksOf(team);
   const s=done()?null:SEQ[c];
   const myPickTurn=s&&s.k==='pick'&&s.t===team;
-  const sel=myPickTurn?curLane():null;
+  const sel=myPickTurn?recLane():null;
   const hiddenBans=banIdx.some(i=>isHidden(i)&&team!==state.me);
   const bansShown=banIdx.filter(i=>i<c).map(i=>state.steps[i]||'tidak ban');
   let h=`<div class="thead"><span class="fp">${SIDE[team]}</span><div class="tline"><input class="tname" id="name${team}" value="${esc(state.names[team])}" aria-label="Nama tim" maxlength="24">${team===state.me?'<span class="you">Tim kamu</span>':''}</div></div>`;
@@ -923,7 +928,7 @@ function renderRecs(){
   const s=SEQ[c];
   if(s.k==='ban'&&s.rev){
     el.innerHTML=`<div class="p-head"><div class="p-title">Ban lawan terungkap</div></div><div class="p-sub">Pilih hero yang di-ban <b>${esc(state.names[s.t])}</b> dari daftar di bawah. Kalau mereka ban hero yang sama dengan kalian, hero itu tetap bisa dipilih. Pakai kotak <b>✕ Tidak ban</b> kalau slot ban mereka kosong.</div>`;return}
-  const lane=s.k==='pick'?curLane():null;
+  const lane=s.k==='pick'?recLane():null;
   const free=s.k==='pick'?freeLanes(s.t):[];
   const fits=h=>lane?h.lanes.includes(lane):h.lanes.some(l=>free.includes(l));
   const laneTxt=lane?LANE_FULL[lane]:'semua lane kosong ('+free.map(l=>LANES[l]).join(', ')+')';
@@ -1116,7 +1121,7 @@ function confirmThen(key,btn,fn){
   if(state.steps.length&&!state.sample&&pending!==key){pending=key;const sm=btn.querySelector('small');if(sm)sm.textContent='Klik lagi: draft direset';setTimeout(()=>{if(pending===key){pending=null;renderSettings()}},2500);return}
   pending=null;fn();
 }
-function fresh(){state.steps=[];state.lanes={};state.sel=null;state.sample=false}
+function fresh(){state.rl=null;state.steps=[];state.lanes={};state.sel=null;state.sample=false}
 $('modes').onclick=e=>{const b=e.target.closest('.mode');if(!b||b.dataset.m===state.mode)return;
   confirmThen('m'+b.dataset.m,b,()=>{state.mode=b.dataset.m;fresh();SEQ=buildSeq(state.mode,state.me);save();resetTimer();renderAll()})};
 $('sides').onclick=e=>{const b=e.target.closest('.mode');if(!b||b.dataset.s===state.me)return;
@@ -1146,7 +1151,7 @@ document.addEventListener('click',e=>{if(laneAsk&&!e.target.closest('.hcell')){l
 $('recs').onclick=e=>{
   const f=e.target.closest('[data-rf]');if(f){recFilter=f.dataset.rf;renderRecs();return}
   if(e.target.closest('#recMore')){recAll=true;renderRecs();return}
-  const rl=e.target.closest('[data-rl]');if(rl){state.sel=rl.dataset.rl||null;save();renderAll();return}
+  const rl=e.target.closest('[data-rl]');if(rl){state.sel=state.rl=rl.dataset.rl||null;save();renderAll();return}
   const b=e.target.closest('.rec,.tchip');if(!b||b.disabled)return;
   if(b.dataset.lane&&!curLane())state.sel=b.dataset.lane;
   act(b.dataset.n)};
