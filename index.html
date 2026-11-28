@@ -262,7 +262,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     <span><i class="pb n">▼</i> Nerf</span>
     <span><i class="pb a">∿</i> Disesuaikan / rework</span>
     <span><i class="tier S">S</i><i class="tier">A</i> Tier meta</span>
-    <span class="src">Skill hero dicek s.d. patch 2.2.16a (termasuk revamp Kaja, Masha, Bruno, Aulus, Eudora, Freya, Sora) · Patch 2.2.16 (16 Sep 2026) &amp; 2.2.16a (14 Okt 2026) · tier Season 42, data 1 Nov 2026 (patch live masih 2.2.16a) dari <a href="https://mlbbhub.com/tier-list" target="_blank" rel="noopener">MLBBHub</a></span>
+    <span class="src">Skill hero dicek s.d. patch 2.2.16a; perubahan 2.2.23 tercatat di badge (termasuk revamp Kaja, Masha, Bruno, Aulus, Eudora, Freya, Sora) · Patch 2.2.23 (11 Nov 2026) · tier Season 42, data 28 Nov 2026 dari <a href="https://mlbbhub.com/tier-list" target="_blank" rel="noopener">MLBBHub</a></span>
   </div>
 
   <div class="banner" id="sampleBanner" hidden>Ini draft contoh. Tekan <b>Draft baru</b> untuk mulai dari nol, atau lanjutkan dari giliran sekarang.</div>
@@ -307,7 +307,7 @@ const ROLES=['Tank','Fighter','Assassin','Mage','Marksman','Support'];
 const ROLE_ID={Tank:'tank',Fighter:'fighter',Assassin:'assassin',Mage:'mage',Marksman:'marksman',Support:'support',Lainnya:'other'};
 const BASE=RAW.split(';').map(s=>{const[n,r,l]=s.split('|');const rs=r.split('/');return{name:n,role:rs[0],roles:rs,lanes:l.split('')}}).sort((a,b)=>a.name.localeCompare(b.name));
 
-/* ---------- patch & meta (sumber: MLBBHub / MLBBDex, tier & ban rate 1 Nov 2026) ---------- */
+/* ---------- patch & meta (sumber: MLBBHub / MLBBDex, tier & ban rate 28 Nov 2026, patch 2.2.23) ---------- */
 const PATCH={
  Aulus:['n','Nerf 2.2.16a: sustain dikurangi (sempat buff di 2.2.16)'],
  Hirara:['n','Nerf 2.2.16a: skill kebal lebih jarang bisa dipakai'],
@@ -322,11 +322,24 @@ const PATCH={
 ['Argus','Aldous','Lukas','Akai','Cici','Alpha','Kagura','Edith','Karina'].forEach(n=>PATCH[n]=['b','Buff 2.2.16']);
 PATCH.Kaja=['b','Buff 2.2.16. Revamp 2.1.95: ult kini lasso area (bukan suppress satu target), skill 2 terbang melewati dinding'];
 PATCH.Marcel=['a','Disesuaikan 2.2.16: bisa menggagalkan skill target-lokasi (mis. ult Eudora). Ult = zona stasis, musuh di dalam kebal damage'];
+PATCH['Popol and Kupa']=['a','Revamp 2.2.23: Popol bisa naik Kupa (lebih mobile), combo lebih kuat, Kupa scaling & regen naik'];
+PATCH.Xavier=['b','Buff 2.2.23: damage skill 2 di Mystic Field ~2x, speed lebih baik'];
+PATCH.Lunox=['b','Buff 2.2.23: pasif diubah, damage skill 2 awal naik'];
+PATCH.Freya=['b','Buff 2.2.23: lebih kuat di luar ult, ult cooldown naik + speed saat ult'];
+PATCH.Aldous=['b','Buff 2.2.23: cooldown skill 2 lebih cepat, trade lane lebih kuat, damage reduction late naik'];
+PATCH.Kaja=['b','Buff 2.2.23: Soaring lebih lama, mobilitas naik, musuh tidak bisa lolos ult dengan Control Immunity'];
+PATCH.Melissa=['b','Buff 2.2.23: sebagian nerf dikembalikan (transfer damage skill 2 jadi 50%-60%)'];
+PATCH.Gloo=['n','Nerf 2.2.23: immobilize lebih singkat, damage skill 1 & transfer skill 3 turun'];
+PATCH.Masha=['n','Nerf 2.2.23: damage & regen pasif turun, damage skill 1 & 2 dipotong, slow pindah ke skill 2'];
+PATCH.Atlas=['n','Nerf 2.2.23: Frigid Breath lebih singkat, cooldown freeze lebih lama'];
+PATCH.Lukas=['a','Disesuaikan 2.2.23: base HP & Phys Def naik, skill 1 diubah'];
+PATCH.Karrie=['a','Disesuaikan 2.2.23: skill 1 fokus slow, damage & speed ult naik'];
+PATCH.Uranus=['a','Disesuaikan 2.2.23: splash basic attack jadi magic damage'];
 // [tier, winrate %, banrate %]
-const META={Masha:['S',61.2,38.7],Marcel:['S',57.7,38.8],Argus:['S',56.6],Rafaela:['S',55.0,15.4],Khufra:['S',54.7],'Popol and Kupa':['S',54.7],Gloo:['S',54.6,41.3],Valir:['S',54.3],Floryn:['S',54.1],Minotaur:['S',53.8],Aulus:['S',53.7,40.3],Carmilla:['S',53.6,20.0],Obsidia:['S',53.4,42.1],Sun:['S',53.1,23.9],
- Diggie:['A',54.0],Bruno:['A',53.6],Lolita:['A',53.5],Estes:['A',52.8,46.2],Gord:['A',52.8],Ling:['A',52.7],Lukas:['A',52.6,37.2],Hanabi:['A',52.6],Irithel:['A',52.6],Zhask:['A',52.6],Atlas:['A',52.4],Edith:['A',52.3],Benedetta:['A',52.2],Belerick:['A',51.9,57.2],Kagura:['A',51.8],Barats:['A',51.8],Minsitthar:['A',51.8],Kadita:['A',51.6],Silvanna:['A',51.4],Guinevere:['A',51.3],Saber:['A',51.1,24.6],Hilda:['A',51.1],Zetian:['A',51.0],Alice:['A',50.9],Eudora:['A',50.6,52.9],
+const META={Masha:['S',58.55,40.39],Argus:['S',57.21],Marcel:['S',57.07,44.17],Diggie:['S',55.02],Khufra:['S',54.95],Sun:['S',54.13,50.92],Floryn:['S',54.04],Minotaur:['S',54.0],Valir:['S',53.79],Rafaela:['S',53.79],
+ Bruno:['A',53.97],Aldous:['A',53.76],Lolita:['A',53.62],Edith:['A',53.18],Irithel:['A',53.17],Hanabi:['A',53.04],Estes:['A',52.87,48.04],Aulus:['A',52.86],Obsidia:['A',52.81,55.38],Carmilla:['A',52.77,23.89],Zhask:['A',52.68],Xavier:['A',52.59],Minsitthar:['A',52.55],Gord:['A',52.27],Ling:['A',52.26],Benedetta:['A',52.13],Belerick:['A',52.12,56.14],Lunox:['A',51.94],Cyclops:['A',51.84],Saber:['A',51.64,26.74],Silvanna:['A',51.55],Barats:['A',51.54],Gloo:['A',51.54,38.18],Hilda:['A',51.19,15.24],Lukas:['A',50.71,20.97],
  /* tier B tapi ban rate tinggi: tetap dicatat untuk skor ban & kartu Meta */
- Hirara:['B',50.0,68.3],Paquito:['B',50.2,23.6]};
+ Hirara:['B',49.97,66.98],Eudora:['B',50.07,40.04],Nolan:['B',50.03,33.14]};
 
 /* ---------- traits → counters (kit dicek s.d. patch 2.2.16a) ----------
    m = banyak dash/lincah, h = sustain/heal, t = tebal, c = punya CC, u = ult channel bisa dibatalkan,
