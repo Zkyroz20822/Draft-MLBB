@@ -299,7 +299,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 
 <script>
 /* ---------- hero data (lanes: G gold, E exp, M mid, J jungle, R roam) ---------- */
-const RAW=`Miya|Marksman|G;Balmond|Fighter|JE;Saber|Assassin|RJ;Alice|Mage/Tank|JE;Nana|Mage|M;Tigreal|Tank|R;Alucard|Fighter/Assassin|J;Karina|Assassin|J;Akai|Tank|R;Franco|Tank|R;Bane|Fighter/Mage|JE;Bruno|Marksman|G;Clint|Marksman|G;Rafaela|Support|R;Eudora|Mage|M;Zilong|Fighter/Assassin|E;Fanny|Assassin|J;Layla|Marksman|G;Minotaur|Tank/Support|R;Lolita|Support/Tank|R;Hayabusa|Assassin|J;Freya|Fighter|JE;Gord|Mage|M;Natalia|Assassin|RJ;Kagura|Mage|M;Chou|Fighter|RE;Sun|Fighter|JE;Alpha|Fighter|JE;Ruby|Fighter|E;Yi Sun-shin|Marksman/Assassin|J;Moskov|Marksman|G;Johnson|Tank/Support|R;Cyclops|Mage|M;Estes|Support|R;Hilda|Fighter/Tank|RE;Aurora|Mage|M;Lapu-Lapu|Fighter|E;Vexana|Mage|M;Roger|Fighter/Marksman|J;Karrie|Marksman|G;Gatotkaca|Tank/Fighter|RE;Harley|Assassin/Mage|MJ;Irithel|Marksman|G;Grock|Tank/Fighter|R;Argus|Fighter|E;Odette|Mage|M;Lancelot|Assassin|J;Diggie|Support|R;Hylos|Tank|R;Zhask|Mage|M;Helcurt|Assassin|RJ;Pharsa|Mage|M;Lesley|Marksman/Assassin|G;Jawhead|Fighter|RE;Angela|Support|R;Gusion|Assassin|MJ;Valir|Mage|M;Martis|Fighter|JE;Uranus|Tank|RE;Hanabi|Marksman|G;Chang'e|Mage|M;Kaja|Support|R;Selena|Assassin/Mage|MR;Aldous|Fighter|E;Claude|Marksman|G;Vale|Mage|M;Leomord|Fighter|J;Lunox|Mage|M;Hanzo|Assassin|J;Belerick|Tank|R;Kimmy|Marksman/Mage|GM;Thamuz|Fighter|JE;Harith|Mage|G;Minsitthar|Fighter|E;Kadita|Mage/Assassin|M;Faramis|Support/Mage|MR;Badang|Fighter|RE;Khufra|Tank|R;Granger|Marksman|G;Guinevere|Fighter|E;Esmeralda|Mage/Tank|E;Terizla|Fighter/Tank|E;X.Borg|Fighter|E;Ling|Assassin|J;Dyrroth|Fighter|JE;Lylia|Mage|M;Baxia|Tank|RJ;Masha|Fighter/Tank|E;Wanwan|Marksman|G;Silvanna|Fighter|E;Cecilion|Mage|M;Carmilla|Support/Tank|R;Atlas|Tank|R;Popol and Kupa|Marksman|GJ;Yu Zhong|Fighter|E;Luo Yi|Mage|M;Benedetta|Assassin/Fighter|E;Khaleed|Fighter|RE;Barats|Tank/Fighter|E;Brody|Marksman|G;Yve|Mage|M;Mathilda|Support/Assassin|R;Paquito|Fighter/Assassin|JE;Gloo|Tank|RE;Beatrix|Marksman|G;Phoveus|Fighter|E;Natan|Marksman|G;Aulus|Fighter|JE;Aamon|Assassin|J;Valentina|Mage|M;Edith|Tank/Marksman|E;Floryn|Support|R;Yin|Fighter/Assassin|JE;Melissa|Marksman|G;Xavier|Mage|M;Julian|Assassin/Fighter|JE;Fredrinn|Fighter/Tank|J;Joy|Assassin|J;Novaria|Mage|M;Arlott|Fighter/Assassin|E;Ixia|Marksman|G;Nolan|Assassin|J;Cici|Fighter|E;Chip|Support/Tank|R;Zhuxin|Mage|M;Suyou|Assassin/Fighter|J;Lukas|Fighter|JE;Kalea|Support/Fighter|R;Zetian|Mage|M;Obsidia|Marksman|G;Sora|Fighter/Assassin|E;Marcel|Support|R;Hirara|Assassin|J`;
+const RAW=`Miya|Marksman|G;Balmond|Fighter|JE;Saber|Assassin|RJ;Alice|Mage/Tank|JE;Nana|Mage|M;Tigreal|Tank|R;Alucard|Fighter/Assassin|J;Karina|Assassin|J;Akai|Tank|R;Franco|Tank|R;Bane|Fighter/Mage|JE;Bruno|Marksman|G;Clint|Marksman|G;Rafaela|Support|R;Eudora|Mage|M;Zilong|Fighter/Assassin|E;Fanny|Assassin|J;Layla|Marksman|G;Minotaur|Tank/Support|R;Lolita|Support/Tank|R;Hayabusa|Assassin|J;Freya|Fighter|JE;Gord|Mage|M;Natalia|Assassin|RJ;Kagura|Mage|M;Chou|Fighter|RE;Sun|Fighter|RJE;Alpha|Fighter|JE;Ruby|Fighter|E;Yi Sun-shin|Marksman/Assassin|J;Moskov|Marksman|G;Johnson|Tank/Support|R;Cyclops|Mage|M;Estes|Support|R;Hilda|Fighter/Tank|RE;Aurora|Mage|M;Lapu-Lapu|Fighter|E;Vexana|Mage|M;Roger|Fighter/Marksman|J;Karrie|Marksman|G;Gatotkaca|Tank/Fighter|RE;Harley|Assassin/Mage|MJ;Irithel|Marksman|G;Grock|Tank/Fighter|R;Argus|Fighter|E;Odette|Mage|M;Lancelot|Assassin|J;Diggie|Support|R;Hylos|Tank|R;Zhask|Mage|M;Helcurt|Assassin|RJ;Pharsa|Mage|M;Lesley|Marksman/Assassin|G;Jawhead|Fighter|RE;Angela|Support|R;Gusion|Assassin|MJ;Valir|Mage|ME;Martis|Fighter|JE;Uranus|Tank|RE;Hanabi|Marksman|G;Chang'e|Mage|M;Kaja|Support|R;Selena|Assassin/Mage|MR;Aldous|Fighter|E;Claude|Marksman|G;Vale|Mage|M;Leomord|Fighter|J;Lunox|Mage|M;Hanzo|Assassin|J;Belerick|Tank|R;Kimmy|Marksman/Mage|GM;Thamuz|Fighter|JE;Harith|Mage|G;Minsitthar|Fighter|E;Kadita|Mage/Assassin|M;Faramis|Support/Mage|MR;Badang|Fighter|RE;Khufra|Tank|R;Granger|Marksman|G;Guinevere|Fighter|E;Esmeralda|Mage/Tank|E;Terizla|Fighter/Tank|E;X.Borg|Fighter|E;Ling|Assassin|J;Dyrroth|Fighter|JE;Lylia|Mage|M;Baxia|Tank|RJ;Masha|Fighter/Tank|E;Wanwan|Marksman|G;Silvanna|Fighter|E;Cecilion|Mage|M;Carmilla|Support/Tank|R;Atlas|Tank|R;Popol and Kupa|Marksman|GJ;Yu Zhong|Fighter|E;Luo Yi|Mage|M;Benedetta|Assassin/Fighter|E;Khaleed|Fighter|RE;Barats|Tank/Fighter|E;Brody|Marksman|G;Yve|Mage|M;Mathilda|Support/Assassin|R;Paquito|Fighter/Assassin|JE;Gloo|Tank|RE;Beatrix|Marksman|G;Phoveus|Fighter|E;Natan|Marksman|G;Aulus|Fighter|JE;Aamon|Assassin|J;Valentina|Mage|M;Edith|Tank/Marksman|E;Floryn|Support|R;Yin|Fighter/Assassin|JE;Melissa|Marksman|G;Xavier|Mage|M;Julian|Assassin/Fighter|JE;Fredrinn|Fighter/Tank|J;Joy|Assassin|J;Novaria|Mage|M;Arlott|Fighter/Assassin|E;Ixia|Marksman|G;Nolan|Assassin|J;Cici|Fighter|E;Chip|Support/Tank|R;Zhuxin|Mage|M;Suyou|Assassin/Fighter|J;Lukas|Fighter|JE;Kalea|Support/Fighter|R;Zetian|Mage|M;Obsidia|Marksman|G;Sora|Fighter/Assassin|E;Marcel|Support|R;Hirara|Assassin|J`;
 const LANES={G:'Gold',E:'EXP',M:'Mid',J:'Jungle',R:'Roam'};
 const LANE_FULL={G:'Gold lane',E:'EXP lane',M:'Mid lane',J:'Jungle',R:'Roam'};
 const SLOT_ORDER=['G','M','R','J','E'];
@@ -586,7 +586,7 @@ const isFront=(h,lane)=>has(h,'Tank')||h.role==='Support'||lane==='R';
    4) Komposisi waktu: campur hero kuat Early (0–5 mnt), Mid (5–12 mnt), Late (12 mnt+) */
 // hero non-mage yang damage utamanya magic
 /* lane resmi menurut wiki (+ flex MPL: Selena, Uranus di Roam) */
-const WIKI_LANES={Aamon:'J',Akai:'R',Aldous:'E',Alice:'EJ',Alpha:'EJ',Alucard:'J',Angela:'R',Argus:'E',Arlott:'E',Atlas:'R',Aulus:'EJ',Aurora:'M',Badang:'ER',Balmond:'EJ',Bane:'EJ',Barats:'E',Baxia:'JR',Beatrix:'G',Belerick:'R',Benedetta:'E',Brody:'G',Bruno:'G',Carmilla:'R',Cecilion:'M','Chang\'e':'M',Chip:'R',Chou:'ER',Cici:'E',Claude:'G',Clint:'G',Cyclops:'M',Diggie:'R',Dyrroth:'EJ',Edith:'E',Esmeralda:'E',Estes:'R',Eudora:'M',Fanny:'J',Faramis:'MR',Floryn:'R',Franco:'R',Fredrinn:'J',Freya:'EJ',Gatotkaca:'ER',Gloo:'ER',Gord:'M',Granger:'G',Grock:'R',Guinevere:'E',Gusion:'JM',Hanabi:'G',Hanzo:'J',Harith:'G',Harley:'JM',Hayabusa:'J',Helcurt:'JR',Hilda:'ER',Hirara:'J',Hylos:'R',Irithel:'G',Ixia:'G',Jawhead:'ER',Johnson:'R',Joy:'J',Julian:'EJ',Kadita:'M',Kagura:'M',Kaja:'R',Kalea:'R',Karina:'J',Karrie:'G',Khaleed:'ER',Khufra:'R',Kimmy:'GM',Lancelot:'J','Lapu-Lapu':'E',Layla:'G',Leomord:'J',Lesley:'G',Ling:'J',Lolita:'R',Lukas:'EJ',Lunox:'M','Luo Yi':'M',Lylia:'M',Marcel:'R',Martis:'EJ',Masha:'E',Mathilda:'R',Melissa:'G',Minotaur:'R',Minsitthar:'E',Miya:'G',Moskov:'G',Nana:'M',Natalia:'JR',Natan:'G',Nolan:'J',Novaria:'M',Obsidia:'G',Odette:'M',Paquito:'EJ',Pharsa:'M',Phoveus:'E','Popol and Kupa':'GJ',Rafaela:'R',Roger:'J',Ruby:'E',Saber:'JR',Selena:'MR',Silvanna:'E',Sora:'E',Sun:'EJ',Suyou:'J',Terizla:'E',Thamuz:'EJ',Tigreal:'R',Uranus:'ER',Vale:'M',Valentina:'M',Valir:'M',Vexana:'M',Wanwan:'G','X.Borg':'E',Xavier:'M','Yi Sun-shin':'J',Yin:'EJ','Yu Zhong':'E',Yve:'M',Zetian:'M',Zhask:'M',Zhuxin:'M',Zilong:'E'};
+const WIKI_LANES={Aamon:'J',Akai:'R',Aldous:'E',Alice:'EJ',Alpha:'EJ',Alucard:'J',Angela:'R',Argus:'E',Arlott:'E',Atlas:'R',Aulus:'EJ',Aurora:'M',Badang:'ER',Balmond:'EJ',Bane:'EJ',Barats:'E',Baxia:'JR',Beatrix:'G',Belerick:'R',Benedetta:'E',Brody:'G',Bruno:'G',Carmilla:'R',Cecilion:'M','Chang\'e':'M',Chip:'R',Chou:'ER',Cici:'E',Claude:'G',Clint:'G',Cyclops:'M',Diggie:'R',Dyrroth:'EJ',Edith:'E',Esmeralda:'E',Estes:'R',Eudora:'M',Fanny:'J',Faramis:'MR',Floryn:'R',Franco:'R',Fredrinn:'J',Freya:'EJ',Gatotkaca:'ER',Gloo:'ER',Gord:'M',Granger:'G',Grock:'R',Guinevere:'E',Gusion:'JM',Hanabi:'G',Hanzo:'J',Harith:'G',Harley:'JM',Hayabusa:'J',Helcurt:'JR',Hilda:'ER',Hirara:'J',Hylos:'R',Irithel:'G',Ixia:'G',Jawhead:'ER',Johnson:'R',Joy:'J',Julian:'EJ',Kadita:'M',Kagura:'M',Kaja:'R',Kalea:'R',Karina:'J',Karrie:'G',Khaleed:'ER',Khufra:'R',Kimmy:'GM',Lancelot:'J','Lapu-Lapu':'E',Layla:'G',Leomord:'J',Lesley:'G',Ling:'J',Lolita:'R',Lukas:'EJ',Lunox:'M','Luo Yi':'M',Lylia:'M',Marcel:'R',Martis:'EJ',Masha:'E',Mathilda:'R',Melissa:'G',Minotaur:'R',Minsitthar:'E',Miya:'G',Moskov:'G',Nana:'M',Natalia:'JR',Natan:'G',Nolan:'J',Novaria:'M',Obsidia:'G',Odette:'M',Paquito:'EJ',Pharsa:'M',Phoveus:'E','Popol and Kupa':'GJ',Rafaela:'R',Roger:'J',Ruby:'E',Saber:'JR',Selena:'MR',Silvanna:'E',Sora:'E',Sun:'EJR',Suyou:'J',Terizla:'E',Thamuz:'EJ',Tigreal:'R',Uranus:'ER',Vale:'M',Valentina:'M',Valir:'EM',Vexana:'M',Wanwan:'G','X.Borg':'E',Xavier:'M','Yi Sun-shin':'J',Yin:'EJ','Yu Zhong':'E',Yve:'M',Zetian:'M',Zhask:'M',Zhuxin:'M',Zilong:'E'};
 /* jenis damage dari data skill resmi (wiki), bukan tebakan */
 const MAGIC_DMG=new Set(['Aamon','Alice','Angela','Atlas','Aurora','Baxia','Belerick','Carmilla','Cecilion','Chang\'e','Chip','Cyclops','Diggie','Estes','Eudora','Faramis','Floryn','Gatotkaca','Gloo','Gord','Guinevere','Gusion','Harith','Harley','Hylos','Johnson','Joy','Julian','Kadita','Kagura','Kaja','Karina','Kimmy','Lunox','Luo Yi','Lylia','Mathilda','Nana','Natan','Novaria','Odette','Pharsa','Rafaela','Selena','Silvanna','Uranus','Vale','Valentina','Valir','Vexana','Xavier','Yve','Zetian','Zhask','Zhuxin']);
 const MIXED_DMG=new Set(['Bane','Edith','Esmeralda','Khufra','Melissa','Phoveus','Popol and Kupa']);
@@ -595,7 +595,7 @@ const dmgType=h=>MAGIC_DMG.has(h.name)?'M':(MIXED_DMG.has(h.name)?(has(h,'Mage')
 const isDealer=h=>!((h.role==='Tank'||h.role==='Support')&&!has(h,'Mage')&&!has(h,'Marksman')&&!has(h,'Fighter'));
 // hero tebal: punya sifat tebal, atau fighter yang punya sustain
 const isTough=h=>tr(h.name).includes('t')||(has(h,'Fighter')&&tr(h.name).includes('h'));
-const laneOK=(h,lane)=>isTough(h)||h.role==='Support'||(lane==='R'&&(tr(h.name).includes('c')||DISENG.has(h.name)));
+const laneOK=(h,lane)=>isTough(h)||(lane==='R'&&h.name==='Sun')||h.role==='Support'||(lane==='R'&&(tr(h.name).includes('c')||DISENG.has(h.name)));
 // waktu kuat (perkiraan umum per role, dengan pengecualian yang dikenal)
 const SPIKE_EARLY=new Set(['Saber','Natalia','Karina','Helcurt','Eudora','Hayabusa','Lancelot','Bane','Jawhead','Kadita','Chou','Paquito','Badang','Balmond','Roger','Fanny','Ling','Hirara','Nolan','Joy','Aamon','Gusion','Harley','Selena','Yin','Julian','Suyou','Benedetta','Martis','Freya','Sun','Alpha','Leomord','Lapu-Lapu','Masha','Aulus','Gord','Zhask','Vexana','Chang\'e','Kimmy','Brody','Natan','Clint','Harith']);
 const SPIKE_LATE=new Set(['Aldous','Lunox','Alucard','Uranus','Cecilion','Esmeralda','Thamuz','Yu Zhong','Hanzo','Valentina','Arlott','X.Borg','Cici','Lukas','Sora','Dyrroth','Terizla']);
@@ -740,11 +740,23 @@ function pickScore(h,team,lane){
   if(lane){if(h.lanes.includes(lane)){s+=3}else{s-=3;why.push(['neg','Jarang di '+LANE_FULL[lane]])}
     // Gold lane di MPL: marksman; fighter/mage hanya segelintir (Sun, Argus, Harith)
     const wl=WIKI_LANES[h.name]||'';
+    if(lane==='R'&&h.name==='Sun'){s+=1;why.push(['meta','Sun Roam: build tank + Revitalize, dipakai di meta sekarang'])}
+    if(lane==='E'&&h.name==='Valir'){s+=1;why.push(['meta','Valir EXP: dipakai di meta sekarang'])}
     if(lane&&h.lanes.includes(lane)&&!wl.includes(lane)){s-=1.5;why.push(['neg','Bukan lane resmi hero ini'])}
     if(lane==='E'&&!wl.includes('E')&&!h.roles.some(r=>r==='Fighter'||r==='Tank')){s-=1;}
     if(lane==='G'&&h.lanes.includes('G')){if(h.role==='Marksman')s+=2;else{s-=2.5;why.push(['neg','Non-marksman di Gold: jarang di MPL'])}}}
   mine.forEach(m=>{const r=synergy(m.h,h)||synergy(h,m.h);if(r){s+=1.5;why.push(['syn','Sinergi: '+r])}});
   mine.forEach(m=>{const r=antiSynergy(m.h,h)||antiSynergy(h,m.h);if(r){s-=1.5;why.push(['neg','Kurang cocok: '+r])}});
+  // prioritas: counter SEMUA hero lawan > counter sebagian > sisanya; sinergi dengan SEMUA hero tim
+  if(foe.length>=2){
+    const cN=foe.filter(e=>counters(h.name,e.name)).length;
+    if(cN===foe.length){s+=4;why.push(['ctr',`Counter semua ${foe.length} hero lawan`])}
+    else if(cN>=2){s+=1.5*(cN-1);why.push(['ctr',`Counter ${cN} dari ${foe.length} hero lawan`])}
+  }
+  if(mine.length>=2){
+    const sN=mine.filter(m=>synergy(m.h,h)||synergy(h,m.h)).length;
+    if(sN===mine.length){s+=3;why.push(['syn',`Sinergi dengan semua ${mine.length} hero tim`])}
+  }
   const front=mine.some(p=>isFront(p.h,p.lane));
   if(!front&&mine.length>=2&&isFront(h,lane)){s+=1.5;why.push(['','Tim butuh frontliner'])}
   s+=compScore(h,mine,lane,why);
@@ -755,6 +767,27 @@ function pickScore(h,team,lane){
   s+=metaBonus(h,why,false);
   s+=mapScore(h,team,lane,why,false);
   return{s,why};
+}
+// kebal kontrol (Control Immunity di skill) & hero banyak CC keras (>=2 skill), dari teks skill resmi
+const CIMM=new Set(['Alice','Aulus','Badang','Barats','Benedetta','Chou','Diggie','Freya','Grock','Guinevere','Hanabi','Jawhead','Kadita','Kaja','Kalea','Khaleed','Lukas','Martis','Mathilda','Melissa','Minotaur','Sora','Yi Sun-shin','Yu Zhong']);
+const CCHEAVY=new Set(['Akai','Argus','Arlott','Atlas','Aurora','Belerick','Bruno','Carmilla','Chip','Franco','Fredrinn','Gatotkaca','Gloo','Grock','Guinevere','Hirara','Jawhead','Johnson','Julian','Kadita','Kaja','Kalea','Khaleed','Khufra','Kimmy','Lolita','Marcel','Minotaur','Minsitthar','Ruby','Silvanna','Tigreal','Vale','Yin','Yu Zhong','Zetian','Zilong']);
+// match-up terhadap SELURUH lineup lawan (bukan hanya pasangan counter di tabel); makin lengkap lineup lawan makin besar bobotnya
+function softMatch(h,foe,lane,why,last){
+  if(foe.length<3)return 0;
+  const w=Math.min(1,foe.length/5)*(last?1.4:1);let s=0;const add=(v,t,ty)=>{s+=v*w;why.push([ty||'ctr',t])};
+  const nCC=foe.filter(e=>CCHEAVY.has(e.name)||ENG.has(e.name)).length;
+  const nDive=foe.filter(e=>DIVE.has(e.name)||has(e,'Assassin')).length;
+  const nBack=foe.filter(e=>has(e,'Marksman')||has(e,'Mage')).length;
+  const nTank=foe.filter(e=>isTough(e)).length;
+  const squish=!isTough(h)&&!ENG.has(h.name);
+  if(nCC>=3&&CIMM.has(h.name))add(1.6,`Lawan ${nCC} hero CC: ${h.name} punya kebal kontrol`);
+  else if(nCC>=3&&(DISENG.has(h.name)||PEEL.has(h.name)))add(0.9,`Lawan ${nCC} hero CC: bisa gagalkan kunci`);
+  if(nCC>=3&&squish&&!CIMM.has(h.name)&&!DISENG.has(h.name)&&!PEEL.has(h.name)&&!has(h,'Marksman')===false)add(-0.8,`Lawan ${nCC} hero CC: ${h.name} mudah dikunci`,'neg');
+  if(nDive>=2&&(DISENG.has(h.name)||PEEL.has(h.name)||AOE.has(h.name)||ENG_AOE.has(h.name)))add(1.1,`Lawan ${nDive} hero dive: ada penahan/area untuk membalas`);
+  if(nBack>=3&&(DIVE.has(h.name)||ENG.has(h.name)||POKE.has(h.name)))add(1.1,`Lawan ${nBack} hero rapuh di belakang: bisa tembus/poke`);
+  if(nTank>=2&&(DPS.has(h.name)||HYPER.has(h.name)||has(h,'Marksman')&&lane==='G'))add(1,`Lawan ${nTank} hero tebal: butuh damage tahan lama`);
+  if(nTank>=3&&AOE_FIGHT.has(h.name))add(0.6,`Lawan ${nTank} hero tebal: fighter damage area`);
+  return Math.max(-1.6,Math.min(3.2,s));
 }
 function draftInsight(h,team,mine,foe,lane,why){
   let s=0;const mh=mine.map(p=>p.h),pickNo=mh.length+1;
@@ -768,6 +801,7 @@ function draftInsight(h,team,mine,foe,lane,why){
     const c=foe.filter(e=>counters(h.name,e.name)).length;
     if(c){s+=1.2*c;why.push(['ctr','Pick akhir: saatnya counter pick'])}
   }
+  s+=softMatch(h,foe,lane,why,pickNo>=5);
   // komposisi tim sendiri
   const k=compKind(mh);
   if(k&&fitsComp(k,h,mh)){s+=1.5;why.push(['syn',`Melengkapi komposisi ${COMPS[k].label}`])}
@@ -976,7 +1010,23 @@ function renderRecs(){
       const tip=tipOf(e.name);
       return `<div class="trow"><span class="who">${esc(e.name)}${pbadge(e.name)}</span><span class="arrow">→</span>${cs.length?cs.map(c=>`<button class="tchip" data-n="${esc(c.n)}" title="${esc(c.w)}${fits(heroBy(c.n))?'':' · lane-nya sudah terisi'}">${esc(c.n)}${fits(heroBy(c.n))?'':' *'}</button>`).join(''):'<span class="p-sub">semua counter sudah diban/dipick</span>'}</div>`}).join('');
     const avoid=scored.filter(x=>isTier(x.h.name)).map(x=>({x,by:foe.find(e=>counters(e.name,x.h.name))})).filter(o=>o.by).slice(0,3);
-    extra=`<div class="threats"><div class="label">${enemyTurn?'Hero kalian':'Hero lawan'}</div>${rows}
+    // dua pilihan: (1) counter terbanyak, (2) counter lawan yang belum terjawab pilihan 1
+    const cov=x=>foe.filter(e=>counters(x.h.name,e.name));
+    const sorted=scored.filter(x=>x.s>-20).slice().sort((a,b)=>cov(b).length-cov(a).length||b.s-a.s);
+    const o1=sorted[0];let o2=null;
+    if(o1){
+      const got=new Set(cov(o1).map(e=>e.name));
+      o2=scored.filter(x=>x!==o1).map(x=>({x,n:cov(x).filter(e=>!got.has(e.name)).length})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n||b.x.s-a.x.s)[0];
+      o2=o2?o2.x:scored.find(x=>x!==o1);
+    }
+    const opt=(x,no)=>{
+      if(!x)return'';
+      const c=cov(x).map(e=>e.name),sy=mine.filter(m=>synergy(m.h?m.h:m,x.h)||synergy(x.h,m.h?m.h:m));
+      const t=(c.length?'counter '+c.join(', '):'belum ada counter')+(sy.length&&mine.length&&sy.length===mine.length?' · sinergi semua tim':sy.length?' · sinergi '+sy.length+'/'+mine.length:'');
+      return `<div class="trow"><span class="who">Pilihan ${no}</span><span class="arrow">→</span><button class="tchip" data-n="${esc(x.h.name)}">${esc(x.h.name)}${x.lane?' ('+LANES[x.lane]+')':''}</button><span class="p-sub" style="margin:0">${esc(t)}</span></div>`;
+    };
+    const optBlock=o1?`<div class="threats"><div class="label">Dua pilihan</div>${opt(o1,1)}${opt(o2,2)}</div>`:'';
+    extra=optBlock+`<div class="threats"><div class="label">${enemyTurn?'Hero kalian':'Hero lawan'}</div>${rows}
       ${avoid.length?`<div class="avoid">Hindari: ${avoid.map(o=>esc(o.x.h.name)).join(', ')}</div>`:''}</div>`;
   }
   const noPicks=!heroesOf('B').length&&!heroesOf('R').length;
