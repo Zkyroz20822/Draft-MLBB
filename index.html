@@ -668,6 +668,23 @@ function teamNeeds(team){
   return {list:n,healers};
 }
 
+// kebutuhan tim yang BELUM terpenuhi, urut prioritas; tiap kebutuhan punya cara cek hero yang mengisinya
+const NEEDS={
+  'Inisiator':{fit:h=>ENG.has(h.name),w:3},
+  'Penggagal inisiasi':{fit:h=>DISENG.has(h.name)||PEEL.has(h.name)||CIMM.has(h.name),w:2},
+  'Hero tebal':{fit:h=>isTough(h),w:1.5},
+  'Carry late':{fit:h=>h.role==='Marksman'||HYPER.has(h.name),w:1.5}
+};
+function unmetNeeds(team){
+  const ps=picksOf(team),hs=ps.map(p=>p.h),out=[];
+  if(ps.length<2)return out;
+  const have=n=>hs.some(NEEDS[n].fit);
+  if(!have('Inisiator'))out.push('Inisiator');
+  if(!have('Hero tebal'))out.push('Hero tebal');
+  if(ps.length>=3&&!have('Penggagal inisiasi'))out.push('Penggagal inisiasi');
+  if(ps.length>=3&&!have('Carry late'))out.push('Carry late');
+  return out;
+}
 /* ---------- wawasan draft (ATM dari "Tutorial Draft Immortal" – Monkeyplay & draft MPL S18) ----------
    Ban:  ~3 hero OP per meta. First pick → ban OP sampai tersisa 1 (cuma kamu yang dapat).
          Second pick → biarkan 3 OP lepas (lawan ambil 1, kamu ambil 2). Selain OP, ban counter hero yang mau kamu pakai.
@@ -759,6 +776,8 @@ function pickScore(h,team,lane){
   }
   const front=mine.some(p=>isFront(p.h,p.lane));
   if(!front&&mine.length>=2&&isFront(h,lane)){s+=1.5;why.push(['','Tim butuh frontliner'])}
+  // isi kebutuhan tim: yang paling penting dulu, hero yang mengisinya naik
+  unmetNeeds(team).forEach((n,i)=>{if(NEEDS[n].fit(h)){const b=i===0?NEEDS[n].w:NEEDS[n].w/2;s+=b;why.push(['syn',`Tim butuh ${n}`])}});
   s+=compScore(h,mine,lane,why);
   s+=draftInsight(h,team,mine,foe,lane,why);
   // only punish a true duplicate (single-role hero of a role the team already has)
@@ -964,6 +983,12 @@ function recCard(x,i,ctx){
   const flags=(rows.some(r=>r[0]==='Counter')&&!ctx.ban?'<span class="flag">Counter</span>':'')+(rows.some(r=>r[0]==='Sinergi')?'<span class="flag syn">Sinergi</span>':'');
   return `<button class="rec ${i<3?'top':''}" data-n="${esc(h.name)}" ${x.lane?`data-lane="${x.lane}"`:''}><div class="rhead">${mono(h)}<div style="min-width:0"><div class="rn"><span class="rank">#${i+1}</span>${esc(h.name)}${pbadge(h.name)}${tbadge(h.name)}${flags}</div><div class="rr">${ctx.pick&&x.lane?`<span class="lanepill">→ ${LANES[x.lane]}</span> `:''}${roleTxt(h)}</div></div><span class="score">${x.s>0?'+':''}${x.s.toFixed(1)}</span></div>${rows.length?`<dl class="rrows">${rows.map(r=>`<dt>${r[0]}</dt><dd class="${r[2]}">${esc(r[1])}</dd>`).join('')}</dl>`:''}</button>`;
 }
+function needHtml(scored,team){
+  const nds=unmetNeeds(team).slice(0,2);
+  return nds.length?`<div class="threats"><div class="label">Tim butuh</div>${nds.map(n=>{
+    const f=scored.filter(x=>NEEDS[n].fit(x.h)).slice(0,4);
+    return `<div class="trow"><span class="who">${esc(n)}</span><span class="arrow">→</span>${f.length?f.map(x=>`<button class="tchip" data-n="${esc(x.h.name)}">${esc(x.h.name)}${x.lane?' ('+LANES[x.lane]+')':''}</button>`).join(''):'<span class="p-sub" style="margin:0">tidak ada di lane ini</span>'}</div>`}).join('')}</div>`:'';
+}
 let recFilter='all',recAll=false;
 function renderRecs(){
   const el=$('recs'),c=cur();
@@ -1026,9 +1051,10 @@ function renderRecs(){
       return `<div class="trow"><span class="who">Pilihan ${no}</span><span class="arrow">→</span><button class="tchip" data-n="${esc(x.h.name)}">${esc(x.h.name)}${x.lane?' ('+LANES[x.lane]+')':''}</button><span class="p-sub" style="margin:0">${esc(t)}</span></div>`;
     };
     const optBlock=o1?`<div class="threats"><div class="label">Dua pilihan</div>${opt(o1,1)}${opt(o2,2)}</div>`:'';
-    extra=optBlock+`<div class="threats"><div class="label">${enemyTurn?'Hero kalian':'Hero lawan'}</div>${rows}
+    extra=needHtml(scored,s.t)+optBlock+`<div class="threats"><div class="label">${enemyTurn?'Hero kalian':'Hero lawan'}</div>${rows}
       ${avoid.length?`<div class="avoid">Hindari: ${avoid.map(o=>esc(o.x.h.name)).join(', ')}</div>`:''}</div>`;
   }
+  if(s.k==='pick'&&!foe.length)extra=needHtml(scored,s.t);
   const noPicks=!heroesOf('B').length&&!heroesOf('R').length;
   const title=s.k==='ban'?'Rekomendasi ban':enemyTurn?'Prediksi pick lawan':'Rekomendasi pick';
   const sub='';
