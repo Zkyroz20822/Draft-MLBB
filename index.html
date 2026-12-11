@@ -262,7 +262,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     <span><i class="pb n">▼</i> Nerf</span>
     <span><i class="pb a">∿</i> Disesuaikan / rework</span>
     <span><i class="tier S">S</i><i class="tier">A</i> Tier meta</span>
-    <span class="src">Skill hero dicek s.d. patch 2.2.16a; perubahan 2.2.23 tercatat di badge (termasuk revamp Kaja, Masha, Bruno, Aulus, Eudora, Freya, Sora) · Patch 2.2.23 (11 Nov 2026) · tier Season 42, data 28 Nov 2026 dari <a href="https://mlbbhub.com/tier-list" target="_blank" rel="noopener">MLBBHub</a></span>
+    <span class="src">Skill hero dicek s.d. patch 2.2.16a; perubahan 2.2.23 tercatat di badge (termasuk revamp Kaja, Masha, Bruno, Aulus, Eudora, Freya, Sora) · Patch 2.2.23 (11 Nov 2026, masih live) · tier Season 42, data 10 Des 2026 dari <a href="https://mlbbhub.com/tier-list" target="_blank" rel="noopener">MLBBHub</a></span>
   </div>
 
   <div class="banner" id="sampleBanner" hidden>Ini draft contoh. Tekan <b>Draft baru</b> untuk mulai dari nol, atau lanjutkan dari giliran sekarang.</div>
@@ -307,7 +307,7 @@ const ROLES=['Tank','Fighter','Assassin','Mage','Marksman','Support'];
 const ROLE_ID={Tank:'tank',Fighter:'fighter',Assassin:'assassin',Mage:'mage',Marksman:'marksman',Support:'support',Lainnya:'other'};
 const BASE=RAW.split(';').map(s=>{const[n,r,l]=s.split('|');const rs=r.split('/');return{name:n,role:rs[0],roles:rs,lanes:l.split('')}}).sort((a,b)=>a.name.localeCompare(b.name));
 
-/* ---------- patch & meta (sumber: MLBBHub / MLBBDex, tier & ban rate 28 Nov 2026, patch 2.2.23) ---------- */
+/* ---------- patch & meta (sumber: MLBBHub / MLBBDex, tier & ban rate 10 Des 2026, patch 2.2.23) ---------- */
 const PATCH={
  Aulus:['n','Nerf 2.2.16a: sustain dikurangi (sempat buff di 2.2.16)'],
  Hirara:['n','Nerf 2.2.16a: skill kebal lebih jarang bisa dipakai'],
@@ -336,10 +336,10 @@ PATCH.Lukas=['a','Disesuaikan 2.2.23: base HP & Phys Def naik, skill 1 diubah'];
 PATCH.Karrie=['a','Disesuaikan 2.2.23: skill 1 fokus slow, damage & speed ult naik'];
 PATCH.Uranus=['a','Disesuaikan 2.2.23: splash basic attack jadi magic damage'];
 // [tier, winrate %, banrate %]
-const META={Masha:['S',58.55,40.39],Argus:['S',57.21],Marcel:['S',57.07,44.17],Diggie:['S',55.02],Khufra:['S',54.95],Sun:['S',54.13,50.92],Floryn:['S',54.04],Minotaur:['S',54.0],Valir:['S',53.79],Rafaela:['S',53.79],
- Bruno:['A',53.97],Aldous:['A',53.76],Lolita:['A',53.62],Edith:['A',53.18],Irithel:['A',53.17],Hanabi:['A',53.04],Estes:['A',52.87,48.04],Aulus:['A',52.86],Obsidia:['A',52.81,55.38],Carmilla:['A',52.77,23.89],Zhask:['A',52.68],Xavier:['A',52.59],Minsitthar:['A',52.55],Gord:['A',52.27],Ling:['A',52.26],Benedetta:['A',52.13],Belerick:['A',52.12,56.14],Lunox:['A',51.94],Cyclops:['A',51.84],Saber:['A',51.64,26.74],Silvanna:['A',51.55],Barats:['A',51.54],Gloo:['A',51.54,38.18],Hilda:['A',51.19,15.24],Lukas:['A',50.71,20.97],
+const META={Masha:['S',58.76,39.56],Argus:['S',57.18],Marcel:['S',56.85,45.55],Khufra:['S',55.29],Diggie:['S',55.0],Bruno:['S',54.61],Minotaur:['S',54.11],Floryn:['S',54.09,15.34],Sun:['S',53.78,54.44],Rafaela:['S',53.78],Valir:['S',53.67],
+ Lolita:['A',53.81],Aldous:['A',53.28],Irithel:['A',53.17],Aulus:['A',53.1],Hanabi:['A',53.02],Edith:['A',52.84],Obsidia:['A',52.82,57.26],Carmilla:['A',52.73,24.3],Estes:['A',52.65,48.24],Minsitthar:['A',52.65],Zhask:['A',52.62],Gord:['A',52.22],Xavier:['A',52.16],Ling:['A',52.09],Belerick:['A',52.05,56.12],Lunox:['A',51.98],Barats:['A',51.93],Fredrinn:['A',51.87],Gloo:['A',51.8,35.33],Silvanna:['A',51.71],Kalea:['A',51.71],Cyclops:['A',51.65],Saber:['A',51.59,28.24],Freya:['A',51.54],Hilda:['A',51.22,16.08],Lukas:['A',50.85],Eudora:['A',50.52,37.5],
  /* tier B tapi ban rate tinggi: tetap dicatat untuk skor ban & kartu Meta */
- Hirara:['B',49.97,66.98],Eudora:['B',50.07,40.04],Nolan:['B',50.03,33.14]};
+ Hirara:['B',50.11,67.13],Nolan:['B',50.18,37.6]};
 
 /* ---------- traits → counters (kit dicek s.d. patch 2.2.16a) ----------
    m = banyak dash/lincah, h = sustain/heal, t = tebal, c = punya CC, u = ult channel bisa dibatalkan,
@@ -443,6 +443,8 @@ function synergy(a,b){
   if(PEEL.has(a.name)&&(has(b,'Marksman')||has(b,'Assassin')))return `${a.name} melindungi dan menempel ke ${b.name}`;
   if(HEALSUP.has(a.name)&&(has(b,'Tank')||has(b,'Fighter')))return `${a.name} menambah sustain ${b.name} di depan`;
   if(ENG_ONE.has(a.name)&&tr(b.name).includes('b'))return `${a.name} kunci satu target, ${b.name} langsung burst`;
+  if(CIMM.has(a.name)&&ENG.has(a.name)&&AOE.has(b.name))return `${a.name} masuk kebal kontrol, ${b.name} habisi dengan skill area`;
+  if((ENG_AOE.has(a.name)||PEEL.has(a.name))&&POKE.has(b.name)&&b.name!==a.name)return `${a.name} jaga garis depan, ${b.name} poke aman dari belakang`;
   if(ENG_AOE.has(a.name)&&has(b,'Fighter')&&tr(b.name).includes('m'))return `${a.name} tahan musuh, ${b.name} masuk menyusul`;
   if(HEALSUP.has(a.name)&&has(b,'Marksman'))return `${a.name} menjaga sustain ${b.name} saat war`;
   if((has(a,'Tank')||a.role==='Support')&&a.lanes.includes('R')&&has(b,'Marksman')&&!PEEL.has(a.name)&&!HEALSUP.has(a.name))return `${a.name} jadi tameng depan untuk ${b.name}`;
@@ -1117,6 +1119,7 @@ $('voiceBar').onclick=e=>{
   const b=e.target.closest('.vh');if(b&&!b.disabled)act(b.dataset.n);
 };
 // pilih semua hero terdeteksi berurutan (sesuai urutan draft): dipakai tombol "Pilih berurutan" dan tombol Enter
+const isBanTurn=()=>!done()&&SEQ[cur()].k==='ban';
 function pickAllHits(){const list=voiceHits.filter(h=>canUse(h.name)).map(h=>h.name);list.forEach(n=>{if(canUse(n))act(n)});clearSearch()}
 function clearSearch(){$('search').value='';filt.q='';renderPool()}
 
@@ -1172,7 +1175,7 @@ function renderPool(){
   const banTurn=!done()&&SEQ[c].k==='ban',pickTurn=!done()&&SEQ[c].k==='pick';
   if(!pickTurn)laneAsk=null;
   const list=allHeroes().filter(h=>(filt.role==='Semua'||(filt.role==='Meta'?isTier(h.name):filt.role==='Patch'?!!PATCH[h.name]:has(h,filt.role)))&&(filt.lane==='Semua'||h.lanes.includes(filt.lane))&&(!q||h.name.toLowerCase().includes(q)||voiceHits.some(v=>v.name===h.name)));
-  const noBan=banTurn&&!q?`<button class="hero noban" data-none="1" title="Tandai slot ban ini kosong"><div class="x">✕</div><span class="hn">Tidak ban</span><span class="hl">slot kosong</span></button>`:'';
+  const noBan=banTurn&&!q?`<button class="hero noban" data-none="1" title="Tandai slot ban ini kosong"><div class="x">✕</div><span class="hn">Tidak ban</span><span class="hl">slot kosong · Enter</span></button>`:'';
   $('grid').innerHTML=noBan+(list.length?list.map(h=>{
     const used=statusOf(h.name).filter(u=>!(isHidden(u.i)&&u.t!==state.me));
     const u=used[used.length-1];
@@ -1249,6 +1252,7 @@ document.addEventListener('keydown',e=>{
   const sb=$('search');
   if(e.key==='Escape'){if(moveSrc){const t=moveSrc.team;moveSrc=null;renderTeam(t)}else if(laneAsk){laneAsk=null;renderPool()}else if(sb.value){clearSearch()}return}
   if(e.key==='Backspace'){if(sb.value){e.preventDefault();sb.focus();sb.value=sb.value.slice(0,-1);filt.q=sb.value.trim();renderPool()}return}
+  if(e.key==='Enter'&&!sb.value&&isBanTurn()&&!(t&&(tag==='BUTTON'||tag==='A'))){e.preventDefault();act(null);return}
   if(e.key==='Enter'&&sb.value&&!(t&&(tag==='BUTTON'||tag==='A'))){e.preventDefault();sb.focus();sb.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return}
   if(e.key.length!==1||!/[\p{L}\p{N} .'\-]/u.test(e.key))return;
   if(e.key===' '&&!sb.value)return; // spasi kosong tetap untuk scroll
@@ -1262,6 +1266,7 @@ $('search').addEventListener('keydown',e=>{
   if(e.key!=='Enter')return;e.preventDefault();
   const vu=voiceHits.filter(h=>canUse(h.name));
   if(vu.length){pickAllHits();return}
+  if(isBanTurn()&&!filt.q){act(null);return} // tidak memilih apa pun + Enter saat ban = tidak ban
   const first=$('grid').querySelector('.hero:not(:disabled):not(.noban)');
   if(first){act(first.dataset.n);return}
   const n=filt.q;if(!n||allHeroes().some(h=>h.name.toLowerCase()===n.toLowerCase()))return;
