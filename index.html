@@ -206,12 +206,13 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .hero.noban{border-style:dashed}
 .hcell{position:relative;min-width:0;display:flex}
 .hcell>.hero{flex:1;min-width:0}
-.lanepick{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:center;padding:4px;border-radius:8px;background:var(--surface);border:2px solid var(--turn);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lanepick{position:absolute;inset:0 -9px;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:center;padding:4px;border-radius:8px;background:var(--surface);border:2px solid var(--turn);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .lpb{height:24px;min-width:0;border-radius:5px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:700 10.5px/1 var(--f-display);letter-spacing:0;text-transform:uppercase;padding:0 1px;white-space:nowrap}
 .lpb i,.chip i{font:700 9px/1 var(--f-display);font-style:normal;opacity:.6;margin-right:3px}
 .lanekeys{font-size:12px;color:var(--muted);margin:2px 0 0}
 .lanekeys b{color:var(--ink)}
 .lanekeys.warn{color:var(--turn)}
+.lanekeys.ask{color:var(--ink);font-weight:600;background:var(--sunk);border:1px solid var(--turn);border-radius:8px;padding:6px 10px}
 .lpb.fit{background:var(--turn);border-color:var(--turn);color:var(--surface)}
 .lpb:hover:not(:disabled){border-color:var(--ink);color:var(--ink)}
 .lpb.fit:hover:not(:disabled){color:var(--surface);filter:brightness(1.1)}
@@ -295,7 +296,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
       <div class="chips" id="laneChips"></div>
       <div class="lanekeys" id="laneKeys" hidden></div>
       <div class="grid" id="grid"></div>
-      <div class="hint">Ketik beberapa nama (mis. hirara nolan aulus): klik salah satu, yang lain tetap di daftar. Enter memilih semuanya berurutan. Hero belum ada? Ketik namanya lalu Enter.</div>
+      <div class="hint">Ketik beberapa nama (mis. hirara nolan aulus): klik salah satu, yang lain tetap di daftar. Saat ban, Enter langsung ban semuanya. Saat pick, Enter membuka pilihan lane 1-5. Hero belum ada? Ketik namanya lalu Enter.</div>
     </section>
     <section class="team R" id="teamR"></section>
     <section class="panel recs" id="recs"></section>
@@ -1121,12 +1122,31 @@ function renderVoice(){
   bar.innerHTML=`<span class="label">Terdeteksi</span>${voiceHits.map(h=>`<button class="vh" data-n="${esc(h.name)}" ${canUse(h.name)?'':'disabled'}>${mono(h)}${esc(h.name)}</button>`).join('')}${usable.length>1?`<button class="btn" id="vAll">Pilih berurutan (${usable.length}) · Enter</button>`:''}`;
 }
 $('voiceBar').onclick=e=>{
-  if(e.target.closest('#vAll')){pickAllHits();return}
-  const b=e.target.closest('.vh');if(b&&!b.disabled)act(b.dataset.n);
+  if(e.target.closest('#vAll')){runHits();return}
+  const b=e.target.closest('.vh');if(b&&!b.disabled)chooseHero(b.dataset.n);
 };
 // pilih semua hero terdeteksi berurutan (sesuai urutan draft): dipakai tombol "Pilih berurutan" dan tombol Enter
 const isBanTurn=()=>!done()&&SEQ[cur()].k==='ban';
-function pickAllHits(){const list=voiceHits.filter(h=>canUse(h.name)).map(h=>h.name);list.forEach(n=>{if(canUse(n))act(n)});clearSearch()}
+// Enter: ban = langsung ban; pick = muncul pilihan lane 1-5 dulu, hero masuk setelah angka ditekan
+let chain=false;
+function hitNames(){
+  if(!filt.q)return [];
+  const vu=voiceHits.filter(h=>canUse(h.name)).map(h=>h.name);if(vu.length)return vu;
+  const f=$('grid').querySelector('.hero:not(:disabled):not(.noban)');return f?[f.dataset.n]:[];
+}
+function chooseHero(n){
+  if(done())return false;const s=SEQ[cur()];
+  if(s.k==='pick'&&!curLane()&&freeLanes(s.t).length>1){laneAsk=n;renderPool();const lp=document.querySelector('.lanepick');if(lp)lp.scrollIntoView({block:'nearest'});return true}
+  act(n);return false;
+}
+function runHits(){
+  chain=true;
+  for(let g=0;g<30&&!done();g++){
+    const names=hitNames();if(!names.length)break;
+    if(chooseHero(names[0]))return;      // kotak lane terbuka: tunggu angka
+  }
+  chain=false;laneAsk=null;clearSearch();renderAll();
+}
 function clearSearch(){$('search').value='';filt.q='';renderPool()}
 
 
@@ -1182,13 +1202,15 @@ function renderLaneKeys(){
   if(done()||SEQ[cur()].k!=='pick'){el.hidden=true;return}
   const free=freeLanes(SEQ[cur()].t);
   el.hidden=false;el.classList.toggle('warn',!!laneMsg);
-  el.innerHTML=laneMsg||(KEYLANE.map((l,i)=>free.includes(l)?(state.sel===l?`<b>${i+1} ${LANES[l]}</b>`:`${i+1} ${LANES[l]}`):`<s>${i+1} ${LANES[l]}</s>`).join(' · ')+' · lalu Enter');
+  const keys=()=>KEYLANE.map((l,i)=>free.includes(l)?(state.sel===l?`<b>${i+1} ${LANES[l]}</b>`:`${i+1} ${LANES[l]}`):`<s>${i+1} ${LANES[l]}</s>`).join(' · ');
+  el.classList.toggle('ask',!!laneAsk&&!laneMsg);
+  el.innerHTML=laneMsg||(laneAsk?`<b>${esc(laneAsk)}</b> masuk lane? ${keys()}`:keys()+' · lalu Enter');
 }
 function laneKey(e){
   if(done())return false;const s=SEQ[cur()];if(s.k!=='pick')return false;
   const i=+e.key-1,l=KEYLANE[i];if(!l)return false;
   if(!freeLanes(s.t).includes(l)){laneMsg=LANES[l]+' sudah terisi';clearTimeout(laneMsgT);laneMsgT=setTimeout(()=>{laneMsg='';renderLaneKeys()},1800);renderLaneKeys();return true}
-  if(laneAsk){state.sel=l;act(laneAsk);return true}      // kotak lane di hero terbuka: angka langsung memilih
+  if(laneAsk){const n=laneAsk;state.sel=l;act(n);if(chain)runHits();return true}   // kotak lane terbuka: angka memilih lane dan hero masuk
   state.sel=state.sel===l?null:l;                          // tekan angka yang sama lagi = batal
   save();renderAll();return true;
 }
@@ -1247,8 +1269,8 @@ $('timerBtn').onclick=()=>{timerOn=!timerOn;$('timerBtn').textContent='Timer 30 
 
 $('grid').onclick=e=>{
   const lb=e.target.closest('.lpb');
-  if(lb){if(lb.disabled)return;state.sel=lb.dataset.lane;laneAsk=null;act(lb.dataset.n);return}
-  if(e.target.closest('[data-close]')){laneAsk=null;renderPool();return}
+  if(lb){if(lb.disabled)return;state.sel=lb.dataset.lane;laneAsk=null;act(lb.dataset.n);if(chain)runHits();return}
+  if(e.target.closest('[data-close]')){laneAsk=null;chain=false;renderPool();return}
   const b=e.target.closest('.hero');if(!b||b.disabled)return;
   if(b.dataset.none){act(null);return}
   const s=done()?null:SEQ[cur()];
@@ -1258,7 +1280,7 @@ $('grid').onclick=e=>{
     laneAsk=laneAsk===b.dataset.n?null:b.dataset.n;renderPool();return;
   }
   act(b.dataset.n)};
-document.addEventListener('click',e=>{if(laneAsk&&!e.target.closest('.hcell')){laneAsk=null;renderPool()}});
+document.addEventListener('click',e=>{if(laneAsk&&e.target.isConnected&&!e.target.closest('.hcell,#voiceBar')){laneAsk=null;chain=false;renderPool()}});
 $('recs').onclick=e=>{
   const f=e.target.closest('[data-rf]');if(f){recFilter=f.dataset.rf;renderRecs();return}
   if(e.target.closest('#recMore')){recAll=true;renderRecs();return}
@@ -1266,14 +1288,14 @@ $('recs').onclick=e=>{
   const b=e.target.closest('.rec,.tchip');if(!b||b.disabled)return;
   if(b.dataset.lane&&!curLane())state.sel=b.dataset.lane;
   act(b.dataset.n)};
-$('search').addEventListener('input',e=>{filt.q=e.target.value.trim();renderPool()});
+$('search').addEventListener('input',e=>{laneAsk=null;chain=false;filt.q=e.target.value.trim();renderPool()});
 // ketik di mana saja: huruf langsung masuk ke kolom cari hero, tanpa harus klik kolomnya dulu
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
   const t=e.target,tag=(t&&t.tagName)||'';
   if(t&&(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||t.isContentEditable))return;
   const sb=$('search');
-  if(e.key==='Escape'){if(moveSrc){const t=moveSrc.team;moveSrc=null;renderTeam(t)}else if(laneAsk){laneAsk=null;renderPool()}else if(sb.value){clearSearch()}return}
+  if(e.key==='Escape'){if(moveSrc){const t=moveSrc.team;moveSrc=null;renderTeam(t)}else if(laneAsk){laneAsk=null;chain=false;renderPool()}else if(sb.value){clearSearch()}return}
   if(e.key==='Backspace'){if(sb.value){e.preventDefault();sb.focus();sb.value=sb.value.slice(0,-1);filt.q=sb.value.trim();renderPool()}return}
   if(e.key==='Enter'&&!sb.value&&isBanTurn()&&!(t&&(tag==='BUTTON'||tag==='A'))){e.preventDefault();act(null);return}
   if(e.key==='Enter'&&sb.value&&!(t&&(tag==='BUTTON'||tag==='A'))){e.preventDefault();sb.focus();sb.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return}
@@ -1286,16 +1308,14 @@ document.addEventListener('keydown',e=>{
   filt.q=sb.value.trim();renderPool();
 });
 $('search').addEventListener('keydown',e=>{
-  if(e.key==='Escape'){clearSearch();e.target.blur();return}
+  if(e.key==='Escape'){laneAsk=null;chain=false;clearSearch();e.target.blur();return}
   if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-5]$/.test(e.key)&&(laneKey(e)||!e.target.value)){e.preventDefault();return}
   if(e.key!=='Enter')return;e.preventDefault();
-  const vu=voiceHits.filter(h=>canUse(h.name));
-  if(vu.length){pickAllHits();return}
+  if(laneAsk&&!done()&&SEQ[cur()].k==='pick')return;   // kotak lane terbuka: pilih angka 1-5
+  if(hitNames().length){runHits();return}
   if(isBanTurn()&&!filt.q){act(null);return} // tidak memilih apa pun + Enter saat ban = tidak ban
-  const first=$('grid').querySelector('.hero:not(:disabled):not(.noban)');
-  if(first){act(first.dataset.n);return}
   const n=filt.q;if(!n||allHeroes().some(h=>h.name.toLowerCase()===n.toLowerCase()))return;
-  state.custom=(state.custom||[]).concat({name:n,role:'Lainnya',lanes:[]});act(n);
+  state.custom=(state.custom||[]).concat({name:n,role:'Lainnya',lanes:[]});chooseHero(n);
 });
 $('undo').onclick=()=>{state.steps.pop();delete state.lanes[state.steps.length];state.sel=null;state.sample=false;save();resetTimer();renderAll()};
 let confirmReset=false;
