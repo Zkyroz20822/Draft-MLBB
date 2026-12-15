@@ -208,7 +208,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 .hcell>.hero{flex:1;min-width:0}
 .lanepick{position:absolute;inset:0 -9px;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:center;padding:4px;border-radius:8px;background:var(--surface);border:2px solid var(--turn);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .lpb{height:24px;min-width:0;border-radius:5px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);font:700 10.5px/1 var(--f-display);letter-spacing:0;text-transform:uppercase;padding:0 1px;white-space:nowrap}
-.lpb i,.chip i{font:700 9px/1 var(--f-display);font-style:normal;opacity:.6;margin-right:3px}
+.lpb i{font:700 9px/1 var(--f-display);font-style:normal;opacity:.6;margin-right:3px}
 .lanekeys{font-size:12px;color:var(--muted);margin:2px 0 0}
 .lanekeys b{color:var(--ink)}
 .lanekeys.warn{color:var(--turn)}
@@ -1078,7 +1078,7 @@ function renderRecs(){
   el.innerHTML=`<div class="p-head"><div class="p-title">${title} · <span class="${s.t}">${esc(state.names[s.t])}</span>${lane?' · '+LANE_FULL[lane]:''}</div></div>
    ${extra}
    <div class="rbar"><div class="chips" id="recChips">${fchips.map(([v,l])=>`<button class="chip" data-rf="${v}" aria-pressed="${recFilter===v}">${l}</button>`).join('')}</div><span class="p-sub">${scored.length} hero cocok</span></div>
-   ${s.k==='pick'?`<div class="chips" id="laneRec"><span class="label" style="align-self:center;margin-right:4px">Lane</span><button class="chip" data-rl="" aria-pressed="${!lane}">Semua lane kosong</button>${KEYLANE.filter(l=>free.includes(l)).map(l=>`<button class="chip" data-rl="${l}" aria-pressed="${lane===l}" title="Tombol ${KEYLANE.indexOf(l)+1}"><i>${KEYLANE.indexOf(l)+1}</i>${LANES[l]}</button>`).join('')}</div>`:''}
+   ${s.k==='pick'?`<div class="chips" id="laneRec"><span class="label" style="align-self:center;margin-right:4px">Lane</span><button class="chip" data-rl="" aria-pressed="${!lane}">Semua lane kosong</button>${free.map(l=>`<button class="chip" data-rl="${l}" aria-pressed="${lane===l}">${LANES[l]}</button>`).join('')}</div>`:''}
    ${topF.length?`<div class="rec-group"><h3>Pilihan terbaik</h3><div class="rec-list">${cards(topF)}</div></div>`:''}
    ${restF.length?`<div class="rec-group"><h3>Pilihan lain</h3><div class="rec-list">${cards(restF)}</div></div>`:''}
    ${!topF.length&&!restF.length?'<div class="p-sub">Tidak ada hero yang cocok dengan filter ini.</div>':''}
@@ -1128,7 +1128,8 @@ $('voiceBar').onclick=e=>{
 // pilih semua hero terdeteksi berurutan (sesuai urutan draft): dipakai tombol "Pilih berurutan" dan tombol Enter
 const isBanTurn=()=>!done()&&SEQ[cur()].k==='ban';
 // Enter: ban = langsung ban; pick = muncul pilihan lane 1-5 dulu, hero masuk setelah angka ditekan
-let chain=false;
+let chain=false,keyLane=null;   // keyLane: lane dari tombol angka, hanya untuk pick hero di daftar (bukan rekomendasi)
+const keyOK=()=>{if(done()||SEQ[cur()].k!=='pick')return null;return freeLanes(SEQ[cur()].t).includes(keyLane)?keyLane:null};
 function hitNames(){
   if(!filt.q)return [];
   const vu=voiceHits.filter(h=>canUse(h.name)).map(h=>h.name);if(vu.length)return vu;
@@ -1136,7 +1137,9 @@ function hitNames(){
 }
 function chooseHero(n){
   if(done())return false;const s=SEQ[cur()];
-  if(s.k==='pick'&&!curLane()&&freeLanes(s.t).length>1){laneAsk=n;renderPool();const lp=document.querySelector('.lanepick');if(lp)lp.scrollIntoView({block:'nearest'});return true}
+  const kl=keyOK();
+  if(kl){act(n,kl);return false}                       // angka sudah ditekan dulu: langsung masuk lane itu
+  if(s.k==='pick'&&freeLanes(s.t).length>1){laneAsk=n;renderPool();const lp=document.querySelector('.lanepick');if(lp)lp.scrollIntoView({block:'nearest'});return true}
   act(n);return false;
 }
 function runHits(){
@@ -1202,7 +1205,7 @@ function renderLaneKeys(){
   if(done()||SEQ[cur()].k!=='pick'){el.hidden=true;return}
   const free=freeLanes(SEQ[cur()].t);
   el.hidden=false;el.classList.toggle('warn',!!laneMsg);
-  const keys=()=>KEYLANE.map((l,i)=>free.includes(l)?(state.sel===l?`<b>${i+1} ${LANES[l]}</b>`:`${i+1} ${LANES[l]}`):`<s>${i+1} ${LANES[l]}</s>`).join(' · ');
+  const keys=()=>KEYLANE.map((l,i)=>free.includes(l)?(keyLane===l?`<b>${i+1} ${LANES[l]}</b>`:`${i+1} ${LANES[l]}`):`<s>${i+1} ${LANES[l]}</s>`).join(' · ');
   el.classList.toggle('ask',!!laneAsk&&!laneMsg);
   el.innerHTML=laneMsg||(laneAsk?`<b>${esc(laneAsk)}</b> masuk lane? ${keys()}`:keys()+' · lalu Enter');
 }
@@ -1210,9 +1213,9 @@ function laneKey(e){
   if(done())return false;const s=SEQ[cur()];if(s.k!=='pick')return false;
   const i=+e.key-1,l=KEYLANE[i];if(!l)return false;
   if(!freeLanes(s.t).includes(l)){laneMsg=LANES[l]+' sudah terisi';clearTimeout(laneMsgT);laneMsgT=setTimeout(()=>{laneMsg='';renderLaneKeys()},1800);renderLaneKeys();return true}
-  if(laneAsk){const n=laneAsk;state.sel=l;act(n);if(chain)runHits();return true}   // kotak lane terbuka: angka memilih lane dan hero masuk
-  state.sel=state.sel===l?null:l;                          // tekan angka yang sama lagi = batal
-  save();renderAll();return true;
+  if(laneAsk){const n=laneAsk;act(n,l);if(chain)runHits();return true}   // kotak lane terbuka: angka memilih lane dan hero masuk
+  keyLane=keyLane===l?null:l;                              // tekan angka yang sama lagi = batal
+  renderLaneKeys();return true;
 }
 function renderPool(){
   renderVoice();renderLaneKeys();
@@ -1235,12 +1238,13 @@ function chips(id,items,key){
 }
 
 /* ---------- actions ---------- */
-function act(name){
+function act(name,laneOv){
   if(done())return;
   const s=SEQ[cur()];
   if(name===null&&s.k!=='ban')return;
   if(name!==null&&!canUse(name))return;
-  if(s.k==='pick')state.lanes[cur()]=laneOfPick(heroBy(name),s.t);
+  if(s.k==='pick')state.lanes[cur()]=laneOv||laneOfPick(heroBy(name),s.t);
+  keyLane=null;
   // beberapa nama diketik sekaligus: hanya hero yang dipilih yang hilang dari kolom cari, sisanya tetap
   const rest=voiceHits.filter(h=>h.name!==name).map(h=>h.name).join(' ');
   laneAsk=null;moveSrc=null;state.steps.push(name);state.sel=null;recFilter='all';recAll=false;state.sample=false;save();
@@ -1254,7 +1258,7 @@ function confirmThen(key,btn,fn){
   if(state.steps.length&&!state.sample&&pending!==key){pending=key;const sm=btn.querySelector('small');if(sm)sm.textContent='Klik lagi: draft direset';setTimeout(()=>{if(pending===key){pending=null;renderSettings()}},2500);return}
   pending=null;fn();
 }
-function fresh(){state.rl=null;state.steps=[];state.lanes={};state.sel=null;state.sample=false}
+function fresh(){keyLane=null;state.rl=null;state.steps=[];state.lanes={};state.sel=null;state.sample=false}
 $('modes').onclick=e=>{const b=e.target.closest('.mode');if(!b||b.dataset.m===state.mode)return;
   confirmThen('m'+b.dataset.m,b,()=>{state.mode=b.dataset.m;fresh();SEQ=buildSeq(state.mode,state.me);save();resetTimer();renderAll()})};
 $('sides').onclick=e=>{const b=e.target.closest('.mode');if(!b||b.dataset.s===state.me)return;
@@ -1269,7 +1273,7 @@ $('timerBtn').onclick=()=>{timerOn=!timerOn;$('timerBtn').textContent='Timer 30 
 
 $('grid').onclick=e=>{
   const lb=e.target.closest('.lpb');
-  if(lb){if(lb.disabled)return;state.sel=lb.dataset.lane;laneAsk=null;act(lb.dataset.n);if(chain)runHits();return}
+  if(lb){if(lb.disabled)return;laneAsk=null;act(lb.dataset.n,lb.dataset.lane);if(chain)runHits();return}
   if(e.target.closest('[data-close]')){laneAsk=null;chain=false;renderPool();return}
   const b=e.target.closest('.hero');if(!b||b.disabled)return;
   if(b.dataset.none){act(null);return}
@@ -1317,7 +1321,7 @@ $('search').addEventListener('keydown',e=>{
   const n=filt.q;if(!n||allHeroes().some(h=>h.name.toLowerCase()===n.toLowerCase()))return;
   state.custom=(state.custom||[]).concat({name:n,role:'Lainnya',lanes:[]});chooseHero(n);
 });
-$('undo').onclick=()=>{state.steps.pop();delete state.lanes[state.steps.length];state.sel=null;state.sample=false;save();resetTimer();renderAll()};
+$('undo').onclick=()=>{keyLane=null;state.steps.pop();delete state.lanes[state.steps.length];state.sel=null;state.sample=false;save();resetTimer();renderAll()};
 let confirmReset=false;
 $('reset').onclick=()=>{
   if(state.steps.length&&!state.sample&&!confirmReset){confirmReset=true;$('reset').textContent='Yakin? Tekan lagi';setTimeout(()=>{confirmReset=false;$('reset').textContent='Draft baru'},2500);return}
