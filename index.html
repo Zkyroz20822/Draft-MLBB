@@ -67,7 +67,7 @@ h1 small{display:block;font:500 13px/1.3 var(--f-body);letter-spacing:.08em;colo
 
 /* patch & meta badges */
 .pb{font:700 12px/1 var(--f-body);display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;color:#fff;flex:none}
-.pb.b{background:var(--buff)} .pb.n{background:var(--nerf)} .pb.a{background:var(--adj);font-size:13px}
+.pb.b{background:var(--buff)} .pb.n{background:var(--nerf)} .pb.a{background:var(--adj);font-size:13px} .pb.w{background:#2b6cb0;font-size:11px}
 .tier{font:800 11px/1 var(--f-display);display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:4px;border:1px solid var(--turn);color:var(--turn);padding:0 3px}
 .tier.S{background:var(--turn);color:var(--surface)}
 .keyrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--muted)}
@@ -266,8 +266,9 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
     <span><i class="pb b">▲</i> Buff</span>
     <span><i class="pb n">▼</i> Nerf</span>
     <span><i class="pb a">∿</i> Disesuaikan / rework</span>
+    <span><i class="pb w">★</i> Hero baru</span>
     <span><i class="tier S">S</i><i class="tier">A</i> Tier meta</span>
-    <span class="src">Skill hero dicek s.d. patch 2.2.16a; perubahan 2.2.23 tercatat di badge (termasuk revamp Kaja, Masha, Bruno, Aulus, Eudora, Freya, Sora) · Patch 2.2.23 (11 Nov 2026, masih live) · tier Season 42, data 10 Des 2026 dari <a href="https://mlbbhub.com/tier-list" target="_blank" rel="noopener">MLBBHub</a></span>
+    <span class="src">Skill hero dicek s.d. patch 2.2.16a; perubahan 2.2.38 tercatat di badge (27 buff, 7 nerf, 6 disesuaikan, hero baru Dori) · Patch 2.2.38 (16 Des 2026, live, awal Season 43) · EXP lane lebih banyak EXP menit 2-5 · tier data 16 Des 2026 dari <a href="https://mlbbhub.com/tier-list" target="_blank" rel="noopener">MLBBHub</a></span>
   </div>
 
   <div class="banner" id="sampleBanner" hidden>Ini draft contoh. Tekan <b>Draft baru</b> untuk mulai dari nol, atau lanjutkan dari giliran sekarang.</div>
@@ -305,7 +306,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;user-select:none}
 
 <script>
 /* ---------- hero data (lanes: G gold, E exp, M mid, J jungle, R roam) ---------- */
-const RAW=`Miya|Marksman|G;Balmond|Fighter|JE;Saber|Assassin|RJ;Alice|Mage/Tank|JE;Nana|Mage|M;Tigreal|Tank|R;Alucard|Fighter/Assassin|J;Karina|Assassin|J;Akai|Tank|R;Franco|Tank|R;Bane|Fighter/Mage|JE;Bruno|Marksman|G;Clint|Marksman|G;Rafaela|Support|R;Eudora|Mage|M;Zilong|Fighter/Assassin|E;Fanny|Assassin|J;Layla|Marksman|G;Minotaur|Tank/Support|R;Lolita|Support/Tank|R;Hayabusa|Assassin|J;Freya|Fighter|JE;Gord|Mage|M;Natalia|Assassin|RJ;Kagura|Mage|M;Chou|Fighter|RE;Sun|Fighter|RJE;Alpha|Fighter|JE;Ruby|Fighter|E;Yi Sun-shin|Marksman/Assassin|J;Moskov|Marksman|G;Johnson|Tank/Support|R;Cyclops|Mage|M;Estes|Support|R;Hilda|Fighter/Tank|RE;Aurora|Mage|M;Lapu-Lapu|Fighter|E;Vexana|Mage|M;Roger|Fighter/Marksman|J;Karrie|Marksman|G;Gatotkaca|Tank/Fighter|RE;Harley|Assassin/Mage|MJ;Irithel|Marksman|G;Grock|Tank/Fighter|R;Argus|Fighter|E;Odette|Mage|M;Lancelot|Assassin|J;Diggie|Support|R;Hylos|Tank|R;Zhask|Mage|M;Helcurt|Assassin|RJ;Pharsa|Mage|M;Lesley|Marksman/Assassin|G;Jawhead|Fighter|RE;Angela|Support|R;Gusion|Assassin|MJ;Valir|Mage|ME;Martis|Fighter|JE;Uranus|Tank|RE;Hanabi|Marksman|G;Chang'e|Mage|M;Kaja|Support|R;Selena|Assassin/Mage|MR;Aldous|Fighter|E;Claude|Marksman|G;Vale|Mage|M;Leomord|Fighter|J;Lunox|Mage|M;Hanzo|Assassin|J;Belerick|Tank|R;Kimmy|Marksman/Mage|GM;Thamuz|Fighter|JE;Harith|Mage|G;Minsitthar|Fighter|E;Kadita|Mage/Assassin|M;Faramis|Support/Mage|MR;Badang|Fighter|RE;Khufra|Tank|R;Granger|Marksman|G;Guinevere|Fighter|E;Esmeralda|Mage/Tank|E;Terizla|Fighter/Tank|E;X.Borg|Fighter|E;Ling|Assassin|J;Dyrroth|Fighter|JE;Lylia|Mage|M;Baxia|Tank|RJ;Masha|Fighter/Tank|E;Wanwan|Marksman|G;Silvanna|Fighter|E;Cecilion|Mage|M;Carmilla|Support/Tank|R;Atlas|Tank|R;Popol and Kupa|Marksman|GJ;Yu Zhong|Fighter|E;Luo Yi|Mage|M;Benedetta|Assassin/Fighter|E;Khaleed|Fighter|RE;Barats|Tank/Fighter|E;Brody|Marksman|G;Yve|Mage|M;Mathilda|Support/Assassin|R;Paquito|Fighter/Assassin|JE;Gloo|Tank|RE;Beatrix|Marksman|G;Phoveus|Fighter|E;Natan|Marksman|G;Aulus|Fighter|JE;Aamon|Assassin|J;Valentina|Mage|M;Edith|Tank/Marksman|E;Floryn|Support|R;Yin|Fighter/Assassin|JE;Melissa|Marksman|G;Xavier|Mage|M;Julian|Assassin/Fighter|JE;Fredrinn|Fighter/Tank|J;Joy|Assassin|J;Novaria|Mage|M;Arlott|Fighter/Assassin|E;Ixia|Marksman|G;Nolan|Assassin|J;Cici|Fighter|E;Chip|Support/Tank|R;Zhuxin|Mage|M;Suyou|Assassin/Fighter|J;Lukas|Fighter|JE;Kalea|Support/Fighter|R;Zetian|Mage|M;Obsidia|Marksman|G;Sora|Fighter/Assassin|E;Marcel|Support|R;Hirara|Assassin|J`;
+const RAW=`Miya|Marksman|G;Balmond|Fighter|JE;Saber|Assassin|RJ;Alice|Mage/Tank|JE;Nana|Mage|M;Tigreal|Tank|R;Alucard|Fighter/Assassin|J;Karina|Assassin|J;Akai|Tank|R;Franco|Tank|R;Bane|Fighter/Mage|JE;Bruno|Marksman|G;Clint|Marksman|G;Rafaela|Support|R;Eudora|Mage|M;Zilong|Fighter/Assassin|E;Fanny|Assassin|J;Layla|Marksman|G;Minotaur|Tank/Support|R;Lolita|Support/Tank|R;Hayabusa|Assassin|J;Freya|Fighter|JE;Gord|Mage|M;Natalia|Assassin|RJ;Kagura|Mage|M;Chou|Fighter|RE;Sun|Fighter|RJE;Alpha|Fighter|JE;Ruby|Fighter|E;Yi Sun-shin|Marksman/Assassin|J;Moskov|Marksman|G;Johnson|Tank/Support|R;Cyclops|Mage|M;Estes|Support|R;Hilda|Fighter/Tank|RE;Aurora|Mage|M;Lapu-Lapu|Fighter|E;Vexana|Mage|M;Roger|Fighter/Marksman|J;Karrie|Marksman|G;Gatotkaca|Tank/Fighter|RE;Harley|Assassin/Mage|MJ;Irithel|Marksman|G;Grock|Tank/Fighter|R;Argus|Fighter|E;Odette|Mage|M;Lancelot|Assassin|J;Diggie|Support|R;Hylos|Tank|R;Zhask|Mage|M;Helcurt|Assassin|RJ;Pharsa|Mage|M;Lesley|Marksman/Assassin|G;Jawhead|Fighter|RE;Angela|Support|R;Gusion|Assassin|MJ;Valir|Mage|ME;Martis|Fighter|JE;Uranus|Tank|RE;Hanabi|Marksman|G;Chang'e|Mage|M;Kaja|Support|R;Selena|Assassin/Mage|MR;Aldous|Fighter|E;Claude|Marksman|G;Vale|Mage|M;Leomord|Fighter|J;Lunox|Mage|M;Hanzo|Assassin|J;Belerick|Tank|R;Kimmy|Marksman/Mage|GM;Thamuz|Fighter|JE;Harith|Mage|G;Minsitthar|Fighter|E;Kadita|Mage/Assassin|M;Faramis|Support/Mage|MR;Badang|Fighter|RE;Khufra|Tank|R;Granger|Marksman|G;Guinevere|Fighter|E;Esmeralda|Mage/Tank|E;Terizla|Fighter/Tank|E;X.Borg|Fighter|E;Ling|Assassin|J;Dyrroth|Fighter|JE;Lylia|Mage|M;Baxia|Tank|RJ;Masha|Fighter/Tank|E;Wanwan|Marksman|G;Silvanna|Fighter|E;Cecilion|Mage|M;Carmilla|Support/Tank|R;Atlas|Tank|R;Popol and Kupa|Marksman|GJ;Yu Zhong|Fighter|E;Luo Yi|Mage|M;Benedetta|Assassin/Fighter|E;Khaleed|Fighter|RE;Barats|Tank/Fighter|E;Brody|Marksman|G;Yve|Mage|M;Mathilda|Support/Assassin|R;Paquito|Fighter/Assassin|JE;Gloo|Tank|RE;Beatrix|Marksman|G;Phoveus|Fighter|E;Natan|Marksman|G;Aulus|Fighter|JE;Aamon|Assassin|J;Valentina|Mage|M;Edith|Tank/Marksman|E;Floryn|Support|R;Yin|Fighter/Assassin|JE;Melissa|Marksman|G;Xavier|Mage|M;Julian|Assassin/Fighter|JE;Fredrinn|Tank/Fighter|J;Joy|Assassin|J;Novaria|Mage|M;Arlott|Fighter/Assassin|E;Ixia|Marksman|G;Nolan|Assassin|J;Cici|Fighter|E;Chip|Support/Tank|R;Zhuxin|Mage|M;Suyou|Assassin/Fighter|J;Lukas|Fighter|JE;Kalea|Support/Fighter|R;Zetian|Mage|M;Obsidia|Marksman|G;Sora|Fighter/Assassin|E;Marcel|Support|R;Hirara|Assassin|J;Dori|Mage|M`;
 const LANES={G:'Gold',E:'EXP',M:'Mid',J:'Jungle',R:'Roam'};
 const LANE_FULL={G:'Gold lane',E:'EXP lane',M:'Mid lane',J:'Jungle',R:'Roam'};
 const SLOT_ORDER=['G','M','R','J','E'];
@@ -314,7 +315,7 @@ const ROLES=['Tank','Fighter','Assassin','Mage','Marksman','Support'];
 const ROLE_ID={Tank:'tank',Fighter:'fighter',Assassin:'assassin',Mage:'mage',Marksman:'marksman',Support:'support',Lainnya:'other'};
 const BASE=RAW.split(';').map(s=>{const[n,r,l]=s.split('|');const rs=r.split('/');return{name:n,role:rs[0],roles:rs,lanes:l.split('')}}).sort((a,b)=>a.name.localeCompare(b.name));
 
-/* ---------- patch & meta (sumber: MLBBHub / MLBBDex, tier & ban rate 10 Des 2026, patch 2.2.23) ---------- */
+/* ---------- patch & meta (sumber: MLBBHub, tier & ban rate 16 Des 2026, patch 2.2.38) ---------- */
 const PATCH={
  Aulus:['n','Nerf 2.2.16a: sustain dikurangi (sempat buff di 2.2.16)'],
  Hirara:['n','Nerf 2.2.16a: skill kebal lebih jarang bisa dipakai'],
@@ -342,11 +343,53 @@ PATCH.Atlas=['n','Nerf 2.2.23: Frigid Breath lebih singkat, cooldown freeze lebi
 PATCH.Lukas=['a','Disesuaikan 2.2.23: base HP & Phys Def naik, skill 1 diubah'];
 PATCH.Karrie=['a','Disesuaikan 2.2.23: skill 1 fokus slow, damage & speed ult naik'];
 PATCH.Uranus=['a','Disesuaikan 2.2.23: splash basic attack jadi magic damage'];
+/* patch 2.2.38 (16 Des 2026, live): menimpa catatan lama per hero. Sumber: MLBBHub */
+PATCH.Ruby=['b','Buff 2.2.38: skala skill 1 & 2 diubah, damage dasar & cooldown ult disesuaikan'];
+PATCH.Argus=['b','Buff 2.2.38: damage skill 2 diubah, damage dasar ult naik'];
+PATCH.Uranus=['b','Buff 2.2.38: damage skill 1 diubah, regen ult naik'];
+PATCH.Lukas=['b','Buff 2.2.38: damage skill 1 di awal game naik'];
+PATCH.Aldous=['b','Buff 2.2.38: damage dasar skill 1 naik'];
+PATCH['X.Borg']=['b','Buff 2.2.38: damage skill 1 diubah, damage api & true damage ult disesuaikan'];
+PATCH.Silvanna=['b','Buff 2.2.38: damage skill 2 & ult diubah'];
+PATCH['Yu Zhong']=['b','Buff 2.2.38: damage skill 1 level rendah turun, max HP ult naik'];
+PATCH.Phoveus=['b','Buff 2.2.38: damage & shield pasif naik, skill 1 & ult diubah'];
+PATCH.Edith=['b','Buff 2.2.38: damage skill 1 & shield ult diubah'];
+PATCH.Arlott=['b','Buff 2.2.38: damage skill 2 & ult diubah'];
+PATCH.Sora=['b','Buff 2.2.38: damage skill 1 & ult diubah'];
+PATCH.Alice=['b','Buff 2.2.38: damage skill 2 & damage dasar ult diubah'];
+PATCH.Zilong=['b','Buff 2.2.38: damage & regen pasif diubah, damage skill 2 naik'];
+PATCH.Chou=['b','Buff 2.2.38: damage pasif & ult diubah, skill 1 disesuaikan'];
+PATCH['Lapu-Lapu']=['b','Buff 2.2.38: damage ult naik, damage skill 1 diubah'];
+PATCH.Jawhead=['b','Buff 2.2.38: damage skill 1 & damage dasar ult diubah'];
+PATCH.Thamuz=['b','Buff 2.2.38: HP & damage pasif dan ult diubah'];
+PATCH.Minsitthar=['b','Buff 2.2.38: damage pasif diubah, damage skill 2 naik'];
+PATCH.Guinevere=['b','Buff 2.2.38: damage skill 1 & ult diubah'];
+PATCH.Esmeralda=['b','Buff 2.2.38: damage skill 2 & ult diubah'];
+PATCH.Terizla=['b','Buff 2.2.38: damage skill 2 & ult naik'];
+PATCH.Benedetta=['b','Buff 2.2.38: damage skill 1 & ult diubah'];
+PATCH.Lancelot=['b','Buff 2.2.38: cooldown skill 1 turun, damage skill 2 naik, cooldown & damage ult diubah, pasif hanya untuk damage skill dan serangan dasar'];
+PATCH.Melissa=['b','Buff 2.2.38: cooldown skill 1 & 2 turun'];
+PATCH.Wanwan=['b','Buff 2.2.38: damage pasif naik'];
+PATCH.Natan=['b','Buff 2.2.38: attack speed & movement speed pasif per stack diubah'];
+PATCH.Masha=['n','Nerf 2.2.38: mobilitas & CC dikurangi, pasif diubah, damage skill 1 diubah'];
+PATCH.Barats=['n','Nerf 2.2.38: damage & bonus fisik skill 1 turun'];
+PATCH.Paquito=['n','Nerf 2.2.38: damage jab skill 2 diubah, cooldown ult naik'];
+PATCH.Cici=['n','Nerf 2.2.38: damage skill 1 di awal game turun, rasio hit kedua ult disesuaikan'];
+PATCH.Nolan=['n','Nerf 2.2.38: damage pasif & skill 1 sedikit turun'];
+PATCH.Obsidia=['n','Nerf 2.2.38: serangan fisik dasar & damage skill 1 turun'];
+PATCH.Kalea=['n','Nerf 2.2.38: regen pasif & damage serangan dasar ketiga turun, damage skill 1 turun'];
+PATCH.Freya=['a','Disesuaikan 2.2.38: damage & bonus fisik skill 2 turun, damage serangan ult diubah'];
+PATCH.Dyrroth=['a','Disesuaikan 2.2.38: damage & heal pasif diubah, kecepatan & damage skill 1 disesuaikan'];
+PATCH.Sun=['a','Disesuaikan 2.2.38: damage skill 1 & 2 naik, damage yang diterima Doppelganger naik'];
+PATCH.Fredrinn=['a','Disesuaikan 2.2.38: role berubah dari Fighter/Tank jadi Tank/Fighter'];
+PATCH.Angela=['a','Disesuaikan 2.2.38: tampilan minimap saat menempel ke sekutu dengan ult diubah'];
+PATCH.Khufra=['a','Disesuaikan 2.2.38: serangan dasar yang diperkuat habis saat dipakai, bukan setelah kena damage'];
+PATCH.Dori=['w','Hero baru 2.2.38: mage mid (poke & kontrol). Skill 1 knockback + shield, skill 2 ring slow, skill 3 ring stun'];
 // [tier, winrate %, banrate %]
-const META={Masha:['S',58.76,39.56],Argus:['S',57.18],Marcel:['S',56.85,45.55],Khufra:['S',55.29],Diggie:['S',55.0],Bruno:['S',54.61],Minotaur:['S',54.11],Floryn:['S',54.09,15.34],Sun:['S',53.78,54.44],Rafaela:['S',53.78],Valir:['S',53.67],
- Lolita:['A',53.81],Aldous:['A',53.28],Irithel:['A',53.17],Aulus:['A',53.1],Hanabi:['A',53.02],Edith:['A',52.84],Obsidia:['A',52.82,57.26],Carmilla:['A',52.73,24.3],Estes:['A',52.65,48.24],Minsitthar:['A',52.65],Zhask:['A',52.62],Gord:['A',52.22],Xavier:['A',52.16],Ling:['A',52.09],Belerick:['A',52.05,56.12],Lunox:['A',51.98],Barats:['A',51.93],Fredrinn:['A',51.87],Gloo:['A',51.8,35.33],Silvanna:['A',51.71],Kalea:['A',51.71],Cyclops:['A',51.65],Saber:['A',51.59,28.24],Freya:['A',51.54],Hilda:['A',51.22,16.08],Lukas:['A',50.85],Eudora:['A',50.52,37.5],
+const META={Masha:['S',59.12,38.8],Argus:['S',57.19],Marcel:['S',56.93,45.84],Khufra:['S',55.46],Diggie:['S',55.13],Bruno:['S',54.62],Floryn:['S',54.32,15.72],Minotaur:['S',54.26],Rafaela:['S',53.79],Sun:['S',53.61,54.84],Valir:['S',53.51],
+ Lolita:['A',54.58],Aulus:['A',53.4],Irithel:['A',53.27],Hanabi:['A',53.06],Obsidia:['A',52.9,57.87],Aldous:['A',52.85],Edith:['A',52.84],Estes:['A',52.79,47.91],Minsitthar:['A',52.73],Carmilla:['A',52.71,24.45],Zhask:['A',52.59],Gord:['A',52.22],Belerick:['A',52.16,55.84],Bane:['A',52.11],Xavier:['A',52.08],'Popol and Kupa':['A',52.04],Lunox:['A',51.98],Gloo:['A',51.98,33.68],Barats:['A',51.95],Ling:['A',51.93],Kalea:['A',51.93],Freya:['A',51.91,16.41],Cyclops:['A',51.9],Silvanna:['A',51.85],Saber:['A',51.77,29.55],Guinevere:['A',51.42],Hilda:['A',51.26,16.51],Lukas:['A',51.01],Eudora:['A',50.64,36.01],
  /* tier B tapi ban rate tinggi: tetap dicatat untuk skor ban & kartu Meta */
- Hirara:['B',50.11,67.13],Nolan:['B',50.18,37.6]};
+ Hirara:['B',50.26,67.35],Nolan:['B',50.12,39.4]};
 
 /* ---------- traits → counters (kit dicek s.d. patch 2.2.16a) ----------
    m = banyak dash/lincah, h = sustain/heal, t = tebal, c = punya CC, u = ult channel bisa dibatalkan,
@@ -355,12 +398,12 @@ const TRAIT_LIST={
  m:'Fanny Ling Lancelot Gusion Hayabusa Joy Wanwan Benedetta Hirara Nolan Hanzo Karina Harley Alucard Chou Paquito Aamon Kagura Julian Suyou Arlott Cici Sora Guinevere Natalia Saber Helcurt Harith Mathilda Zilong Khaleed Freya Alpha Lapu-Lapu Yin Selena Martis Aulus Kaja Masha Bruno Obsidia Marcel',
  h:'Estes Floryn Rafaela Angela Esmeralda Uranus Alice Yu Zhong Ruby Thamuz Fredrinn Alucard Balmond Lukas Cici Kalea Masha X.Borg Terizla Arlott Hylos Aulus Freya Kaja',
  t:'Tigreal Franco Minotaur Johnson Lolita Hylos Grock Atlas Khufra Belerick Gatotkaca Baxia Gloo Barats Uranus Edith Fredrinn Akai Hilda Marcel Chip Terizla Masha Esmeralda Carmilla Sora',
- c:'Selena Tigreal Atlas Lolita Khufra Franco Johnson Minotaur Chou Kaja Grock Gatotkaca Marcel Hylos Kalea Edith Ruby Akai Carmilla Barats Gloo Belerick Sora Masha Hirara Freya Eudora Bruno',
+ c:'Dori Selena Tigreal Atlas Lolita Khufra Franco Johnson Minotaur Chou Kaja Grock Gatotkaca Marcel Hylos Kalea Edith Ruby Akai Carmilla Barats Gloo Belerick Sora Masha Hirara Freya Eudora Bruno',
  u:'Odette Pharsa Yve Chang\'e',
  b:'Gusion Karina Lancelot Saber Natalia Helcurt Hayabusa Aamon Selena Eudora Harley Hirara Nolan Joy Fanny Ling Hanzo Suyou',
  U:'Carmilla Belerick Atlas Tigreal Lolita Pharsa Odette Lunox Johnson Grock Gatotkaca Minotaur Khufra Aurora Yve Kagura Chou Kaja Franco Lylia Faramis Gord Xavier Vale Cecilion Novaria Marcel Sora',
  p:'Pharsa Lesley Granger Irithel Layla Moskov Brody Beatrix Kimmy Novaria Xavier Natan Melissa Miya Hanabi Bruno Clint Karrie Ixia Obsidia',
- d:'Angela Mathilda Johnson X.Borg Edith Freya Marcel'
+ d:'Dori Angela Mathilda Johnson X.Borg Edith Freya Marcel'
 };
 function splitNames(s){const multi=['Yu Zhong','Popol and Kupa','Yi Sun-shin','Luo Yi','X.Borg'];const out=[];multi.forEach(m=>{if(s.includes(m)){out.push(m);s=s.replace(m,' ')}});return out.concat(s.split(' ').filter(Boolean))}
 const TRAITS={};
@@ -427,7 +470,7 @@ const CTR={
 };
 
 /* ---------- synergy ---------- */
-const AOE=new Set(['Odette','Pharsa','Vale','Yve','Aurora','Cecilion','Kadita','Vexana','Zhask','Gord','Eudora','Kagura','Lunox','Zetian','Nana','Alice','Esmeralda','Kimmy']);
+const AOE=new Set(['Dori','Odette','Pharsa','Vale','Yve','Aurora','Cecilion','Kadita','Vexana','Zhask','Gord','Eudora','Kagura','Lunox','Zetian','Nana','Alice','Esmeralda','Kimmy']);
 // dicek ke skill resmi (wiki, sync 9 Nov 2026): ult harus merusak banyak musuh di area. Dikeluarkan: Novaria (ult tanpa damage), Lylia (ult recall), Luo Yi (ult teleport), Valentina (salin ult), Chang'e (meteor kena musuh pertama)
 
 // engager area: musuh terkumpul / tertahan beramai-ramai → cocok dengan ult area
@@ -491,8 +534,8 @@ function buildSeq(mode,me){
    Daftar hero per map = perkiraan dari tipe hero yang disebut sumber (push, sustain, CC, marksman, stealth). */
 const MAPS={
   cloud:{label:'Awan',sub:'Flying Cloud',note:'Flying Cloud: hanya tampilan baru, strategi draft sama seperti biasa.'},
-  turtle:{label:'Healing Turtle',sub:'Turtle dorong lane',note:'Healing Turtle: bunuh Turtle bareng 5 orang. Turtle sekutu mendorong lane terkuat lawan dan menyembuhkan. Cari pemaksa timing, sustain, dan pembersih wave.'},
-  turret:{label:'Golden Turret',sub:'Emas tower besar',note:'Golden Turret: tower lebih tebal, emas tim lebih besar saat tower jatuh. Cari hero dorong tower, marksman, dan penahan tower; jaga tower pertama.'},
+  turtle:{label:'Healing Turtle',sub:'Turtle dorong lane',note:'Healing Turtle: bunuh Turtle bareng 5 orang. Turtle sekutu mendorong lane terkuat lawan dan menyembuhkan; damage true ke tower per pendamping naik 1000 ke 1500. Cari pemaksa timing, sustain, dan pembersih wave.'},
+  turret:{label:'Golden Turret',sub:'Emas tower besar',note:'Golden Turret: tower tidak lagi tambah HP, tapi punya Hybrid Defense yang turun ke 0 sekitar menit 20; emas tim besar saat tower jatuh. Cari hero dorong tower, marksman, dan penahan tower; jaga tower pertama.'},
   wisp:{label:'Revealing Wisps',sub:'Ambush terbuka',note:'Revealing Wisps: wisp membuka hero tersembunyi. Ambush dan stealth kurang aman; CC, poke, marksman, dan mage lebih aman.'}
 };
 // dorong tower & bersihkan wave (juga: Sun, Argus, Gusion, Thamuz, Dyrroth, Masha yang serangan dasar-skillnya kini bisa kena tower)
@@ -547,7 +590,7 @@ const mono=(h,cls='')=>!h?`<div class="mono ghost ${cls}"></div>`:`<div class="m
 const tr=n=>TRAITS[n]||'';
 const has=(h,r)=>(h.roles||[h.role]).includes(r);
 const roleTxt=h=>(h.roles||[h.role]).join(' / ');
-const pbadge=n=>{const p=PATCH[n];if(!p)return'';const sym={b:'▲',n:'▼',a:'∿'}[p[0]];return `<i class="pb ${p[0]}" title="${esc(p[1])}">${sym}</i>`};
+const pbadge=n=>{const p=PATCH[n];if(!p)return'';const sym={b:'▲',n:'▼',a:'∿',w:'★'}[p[0]];return `<i class="pb ${p[0]}" title="${esc(p[1])}">${sym}</i>`};
 const isTier=n=>!!(META[n]&&'SA'.includes(META[n][0]));
 const tbadge=n=>{const m=META[n];return m&&isTier(n)?`<i class="tier ${m[0]}" title="Tier ${m[0]} · WR ${m[1]}%${m[2]?' · ban '+m[2]+'%':''}">${m[0]}</i>`:''};
 const cur=()=>state.steps.length;
@@ -595,9 +638,9 @@ const isFront=(h,lane)=>has(h,'Tank')||h.role==='Support'||lane==='R';
    4) Komposisi waktu: campur hero kuat Early (0–5 mnt), Mid (5–12 mnt), Late (12 mnt+) */
 // hero non-mage yang damage utamanya magic
 /* lane resmi menurut wiki (+ flex MPL: Selena, Uranus di Roam) */
-const WIKI_LANES={Aamon:'J',Akai:'R',Aldous:'E',Alice:'EJ',Alpha:'EJ',Alucard:'J',Angela:'R',Argus:'E',Arlott:'E',Atlas:'R',Aulus:'EJ',Aurora:'M',Badang:'ER',Balmond:'EJ',Bane:'EJ',Barats:'E',Baxia:'JR',Beatrix:'G',Belerick:'R',Benedetta:'E',Brody:'G',Bruno:'G',Carmilla:'R',Cecilion:'M','Chang\'e':'M',Chip:'R',Chou:'ER',Cici:'E',Claude:'G',Clint:'G',Cyclops:'M',Diggie:'R',Dyrroth:'EJ',Edith:'E',Esmeralda:'E',Estes:'R',Eudora:'M',Fanny:'J',Faramis:'MR',Floryn:'R',Franco:'R',Fredrinn:'J',Freya:'EJ',Gatotkaca:'ER',Gloo:'ER',Gord:'M',Granger:'G',Grock:'R',Guinevere:'E',Gusion:'JM',Hanabi:'G',Hanzo:'J',Harith:'G',Harley:'JM',Hayabusa:'J',Helcurt:'JR',Hilda:'ER',Hirara:'J',Hylos:'R',Irithel:'G',Ixia:'G',Jawhead:'ER',Johnson:'R',Joy:'J',Julian:'EJ',Kadita:'M',Kagura:'M',Kaja:'R',Kalea:'R',Karina:'J',Karrie:'G',Khaleed:'ER',Khufra:'R',Kimmy:'GM',Lancelot:'J','Lapu-Lapu':'E',Layla:'G',Leomord:'J',Lesley:'G',Ling:'J',Lolita:'R',Lukas:'EJ',Lunox:'M','Luo Yi':'M',Lylia:'M',Marcel:'R',Martis:'EJ',Masha:'E',Mathilda:'R',Melissa:'G',Minotaur:'R',Minsitthar:'E',Miya:'G',Moskov:'G',Nana:'M',Natalia:'JR',Natan:'G',Nolan:'J',Novaria:'M',Obsidia:'G',Odette:'M',Paquito:'EJ',Pharsa:'M',Phoveus:'E','Popol and Kupa':'GJ',Rafaela:'R',Roger:'J',Ruby:'E',Saber:'JR',Selena:'MR',Silvanna:'E',Sora:'E',Sun:'EJR',Suyou:'J',Terizla:'E',Thamuz:'EJ',Tigreal:'R',Uranus:'ER',Vale:'M',Valentina:'M',Valir:'EM',Vexana:'M',Wanwan:'G','X.Borg':'E',Xavier:'M','Yi Sun-shin':'J',Yin:'EJ','Yu Zhong':'E',Yve:'M',Zetian:'M',Zhask:'M',Zhuxin:'M',Zilong:'E'};
+const WIKI_LANES={Dori:'M',Aamon:'J',Akai:'R',Aldous:'E',Alice:'EJ',Alpha:'EJ',Alucard:'J',Angela:'R',Argus:'E',Arlott:'E',Atlas:'R',Aulus:'EJ',Aurora:'M',Badang:'ER',Balmond:'EJ',Bane:'EJ',Barats:'E',Baxia:'JR',Beatrix:'G',Belerick:'R',Benedetta:'E',Brody:'G',Bruno:'G',Carmilla:'R',Cecilion:'M','Chang\'e':'M',Chip:'R',Chou:'ER',Cici:'E',Claude:'G',Clint:'G',Cyclops:'M',Diggie:'R',Dyrroth:'EJ',Edith:'E',Esmeralda:'E',Estes:'R',Eudora:'M',Fanny:'J',Faramis:'MR',Floryn:'R',Franco:'R',Fredrinn:'J',Freya:'EJ',Gatotkaca:'ER',Gloo:'ER',Gord:'M',Granger:'G',Grock:'R',Guinevere:'E',Gusion:'JM',Hanabi:'G',Hanzo:'J',Harith:'G',Harley:'JM',Hayabusa:'J',Helcurt:'JR',Hilda:'ER',Hirara:'J',Hylos:'R',Irithel:'G',Ixia:'G',Jawhead:'ER',Johnson:'R',Joy:'J',Julian:'EJ',Kadita:'M',Kagura:'M',Kaja:'R',Kalea:'R',Karina:'J',Karrie:'G',Khaleed:'ER',Khufra:'R',Kimmy:'GM',Lancelot:'J','Lapu-Lapu':'E',Layla:'G',Leomord:'J',Lesley:'G',Ling:'J',Lolita:'R',Lukas:'EJ',Lunox:'M','Luo Yi':'M',Lylia:'M',Marcel:'R',Martis:'EJ',Masha:'E',Mathilda:'R',Melissa:'G',Minotaur:'R',Minsitthar:'E',Miya:'G',Moskov:'G',Nana:'M',Natalia:'JR',Natan:'G',Nolan:'J',Novaria:'M',Obsidia:'G',Odette:'M',Paquito:'EJ',Pharsa:'M',Phoveus:'E','Popol and Kupa':'GJ',Rafaela:'R',Roger:'J',Ruby:'E',Saber:'JR',Selena:'MR',Silvanna:'E',Sora:'E',Sun:'EJR',Suyou:'J',Terizla:'E',Thamuz:'EJ',Tigreal:'R',Uranus:'ER',Vale:'M',Valentina:'M',Valir:'EM',Vexana:'M',Wanwan:'G','X.Borg':'E',Xavier:'M','Yi Sun-shin':'J',Yin:'EJ','Yu Zhong':'E',Yve:'M',Zetian:'M',Zhask:'M',Zhuxin:'M',Zilong:'E'};
 /* jenis damage dari data skill resmi (wiki), bukan tebakan */
-const MAGIC_DMG=new Set(['Aamon','Alice','Angela','Atlas','Aurora','Baxia','Belerick','Carmilla','Cecilion','Chang\'e','Chip','Cyclops','Diggie','Estes','Eudora','Faramis','Floryn','Gatotkaca','Gloo','Gord','Guinevere','Gusion','Harith','Harley','Hylos','Johnson','Joy','Julian','Kadita','Kagura','Kaja','Karina','Kimmy','Lunox','Luo Yi','Lylia','Mathilda','Nana','Natan','Novaria','Odette','Pharsa','Rafaela','Selena','Silvanna','Uranus','Vale','Valentina','Valir','Vexana','Xavier','Yve','Zetian','Zhask','Zhuxin']);
+const MAGIC_DMG=new Set(['Dori','Aamon','Alice','Angela','Atlas','Aurora','Baxia','Belerick','Carmilla','Cecilion','Chang\'e','Chip','Cyclops','Diggie','Estes','Eudora','Faramis','Floryn','Gatotkaca','Gloo','Gord','Guinevere','Gusion','Harith','Harley','Hylos','Johnson','Joy','Julian','Kadita','Kagura','Kaja','Karina','Kimmy','Lunox','Luo Yi','Lylia','Mathilda','Nana','Natan','Novaria','Odette','Pharsa','Rafaela','Selena','Silvanna','Uranus','Vale','Valentina','Valir','Vexana','Xavier','Yve','Zetian','Zhask','Zhuxin']);
 const MIXED_DMG=new Set(['Bane','Edith','Esmeralda','Khufra','Melissa','Phoveus','Popol and Kupa']);
 const dmgType=h=>MAGIC_DMG.has(h.name)?'M':(MIXED_DMG.has(h.name)?(has(h,'Mage')?'M':'P'):'P');
 // pembawa damage = bukan tank/support murni
@@ -703,9 +746,9 @@ function unmetNeeds(team){
 // presence (pick+ban) MPL Season 18 – gabungan ID/PH/MY, data s.d. Okt 2026
 const MPL={Freya:99,Hirara:97,Atlas:95,Paquito:89,Uranus:74,Rafaela:74,Selena:73,Melissa:72,Marcel:71,Barats:71,Fanny:69,Belerick:69,Eudora:61,Carmilla:60,Minotaur:52,Nolan:52,Valentina:47,Claude:45,Gatotkaca:40,Masha:35,Esmeralda:31};
 const DIVE=new Set(['Yu Zhong','X.Borg','Paquito','Aulus','Masha','Sora','Freya','Arlott','Benedetta','Lapu-Lapu','Chou','Martis','Cici','Baxia','Fanny','Lancelot','Ling','Hayabusa','Hirara','Nolan','Joy','Aamon','Karina','Saber','Helcurt','Natalia','Suyou','Yin','Julian','Alucard','Selena','Kagura','Valentina','Harley','Gusion','Harith','Mathilda','Kalea','Kaja','Claude','Wanwan','Roger','Natan','Irithel']);
-const POKE=new Set(['Novaria','Xavier','Zetian','Pharsa','Yve','Lylia','Cecilion','Chang\'e','Zhask','Vale','Kimmy','Granger','Layla','Beatrix','Lesley','Ixia','Moskov','Popol and Kupa','Angela','Floryn','Estes','Rafaela','Faramis']);
+const POKE=new Set(['Dori','Novaria','Xavier','Zetian','Pharsa','Yve','Lylia','Cecilion','Chang\'e','Zhask','Vale','Kimmy','Granger','Layla','Beatrix','Lesley','Ixia','Moskov','Popol and Kupa','Angela','Floryn','Estes','Rafaela','Faramis']);
 const EXEC=new Set(['Martis','Roger','Karina']);
-const DISENG=new Set(['Valir','Akai','Hylos','Ruby','Fredrinn','Barats','Lolita','Grock','Belerick','Diggie','Minsitthar','Khufra','Phoveus','Marcel','Chou','Franco']);
+const DISENG=new Set(['Dori','Valir','Akai','Hylos','Ruby','Fredrinn','Barats','Lolita','Grock','Belerick','Diggie','Minsitthar','Khufra','Phoveus','Marcel','Chou','Franco']);
 const DPS=new Set(['Kimmy','Cecilion','Xavier','Lunox','Zhuxin','Yve','Pharsa','Lylia','Valir','Harith','Luo Yi','Zetian','Novaria','Valentina']);
 BASE.forEach(h=>{if(h.role==='Marksman'&&h.name!=='Lesley')DPS.add(h.name)});
 const HYPER=new Set(['Freya','Natan','Claude','Wanwan','Karrie','Melissa','Bruno','Obsidia','Irithel','Ling','Yi Sun-shin','Lancelot','Alucard','Hanzo','Yin','Aldous']);
@@ -798,7 +841,7 @@ function pickScore(h,team,lane){
 }
 // kebal kontrol (Control Immunity di skill) & hero banyak CC keras (>=2 skill), dari teks skill resmi
 const CIMM=new Set(['Alice','Aulus','Badang','Barats','Benedetta','Chou','Diggie','Freya','Grock','Guinevere','Hanabi','Jawhead','Kadita','Kaja','Kalea','Khaleed','Lukas','Martis','Mathilda','Melissa','Minotaur','Sora','Yi Sun-shin','Yu Zhong']);
-const CCHEAVY=new Set(['Akai','Argus','Arlott','Atlas','Aurora','Belerick','Bruno','Carmilla','Chip','Franco','Fredrinn','Gatotkaca','Gloo','Grock','Guinevere','Hirara','Jawhead','Johnson','Julian','Kadita','Kaja','Kalea','Khaleed','Khufra','Kimmy','Lolita','Marcel','Minotaur','Minsitthar','Ruby','Silvanna','Tigreal','Vale','Yin','Yu Zhong','Zetian','Zilong']);
+const CCHEAVY=new Set(['Dori','Akai','Argus','Arlott','Atlas','Aurora','Belerick','Bruno','Carmilla','Chip','Franco','Fredrinn','Gatotkaca','Gloo','Grock','Guinevere','Hirara','Jawhead','Johnson','Julian','Kadita','Kaja','Kalea','Khaleed','Khufra','Kimmy','Lolita','Marcel','Minotaur','Minsitthar','Ruby','Silvanna','Tigreal','Vale','Yin','Yu Zhong','Zetian','Zilong']);
 // match-up terhadap SELURUH lineup lawan (bukan hanya pasangan counter di tabel); makin lengkap lineup lawan makin besar bobotnya
 function softMatch(h,foe,lane,why,last){
   if(foe.length<3)return 0;
